@@ -64,40 +64,6 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* =================== INTRO =================== */
-  #intro{
-    position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--paper);
-    display:flex;align-items:center;justify-content:center;
-    cursor:pointer;border:none;width:100vw;text-align:left;
-    transition:transform .85s cubic-bezier(.76,0,.24,1), visibility 0s linear .85s;
-  }
-  #intro.lift{transform:translateY(-100%);visibility:hidden}
-  .intro-inner{padding:0 28px;max-width:760px;width:100%}
-  .intro-line{
-    font-family:"IBM Plex Mono",monospace;font-size:clamp(13px,2.2vw,17px);
-    letter-spacing:.14em;text-transform:uppercase;color:var(--accent-soft);
-    min-height:1.6em;white-space:pre-wrap;
-  }
-  .intro-line .caret{
-    display:inline-block;width:.6em;height:1.1em;vertical-align:-0.15em;
-    background:var(--accent-soft);margin-left:2px;animation:blink .8s steps(1) infinite;
-  }
-  @keyframes blink{50%{opacity:0}}
-  .intro-bar{margin-top:28px;height:1px;background:rgba(250,249,245,.2);position:relative;overflow:hidden}
-  .intro-bar::after{
-    content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);
-    animation:load 1.9s cubic-bezier(.4,0,.2,1) forwards;
-  }
-  @keyframes load{to{width:100%}}
-  .intro-enter{
-    margin-top:30px;font-family:"IBM Plex Mono",monospace;font-size:12px;
-    letter-spacing:.22em;text-transform:uppercase;color:var(--paper);
-    opacity:0;display:flex;align-items:center;gap:12px;transition:opacity .6s ease;
-  }
-  #intro.ready .intro-enter{opacity:1;animation:pulse 2.2s ease-in-out infinite .6s}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-  .intro-enter .ring{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--accent);flex:none}
-
   /* =================== TOP BAR =================== */
   header.top{
     border-bottom:1px solid var(--line);position:sticky;top:0;
@@ -118,61 +84,104 @@
   nav.site a.active{opacity:1;color:var(--accent)}
   #progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent)}
 
-  /* =================== HERO =================== */
-  .hero{padding:84px 0 56px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-  .reticle{
-    position:absolute;right:-110px;top:50%;transform:translateY(-50%);
-    width:420px;height:420px;pointer-events:none;opacity:.45;
+  /* =================== STAGE: scroll-driven strengths =================== */
+  /* Without JS, WebGL or motion, .stage is a plain dark block with every
+     strength readable in order. Adding .live turns it into the pinned scene. */
+  .stage{position:relative;background:var(--ink);color:var(--paper)}
+  .stage canvas,.stage .sheet,.stage .glow,.stage .rail{display:none}
+  .scene{max-width:var(--maxw);margin:0 auto;padding:64px 24px}
+  .scene + .scene{border-top:1px solid var(--line-dark)}
+  .stage h1{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;
+    font-size:clamp(56px,17vw,250px);line-height:.86;letter-spacing:-.018em;
   }
-  .reticle .ring{transform-origin:center;animation:spin 80s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @media (max-width:880px){.reticle{display:none}}
-  .hero .wrap{position:relative;z-index:2}
-  .geo{
-    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;
-    text-transform:uppercase;color:var(--muted);margin-bottom:26px;
-    display:flex;gap:18px;flex-wrap:wrap;
-  }
-  .geo .dot{color:var(--accent)}
-  h1{
-    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
-    font-size:clamp(44px,8vw,92px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;
-  }
-  h1 .row{display:block;overflow:hidden}
-  h1 .row span{display:inline-block;transform:translateY(110%)}
-  body.go h1 .row span{animation:rise .9s cubic-bezier(.22,1,.36,1) forwards}
-  body.go h1 .row:nth-child(2) span{animation-delay:.12s}
-  @keyframes rise{to{transform:translateY(0)}}
-  h1 .soft{color:var(--accent)}
-  .hero-thesis{margin-top:30px;max-width:660px;font-size:clamp(19px,2.4vw,23px);line-height:1.5}
-  .hero-thesis em{font-style:italic;color:var(--muted)}
-  .stagger{opacity:0;transform:translateY(16px)}
-  body.go .stagger{animation:fadeUp .8s ease forwards}
-  body.go .d1{animation-delay:.45s}
-  body.go .d2{animation-delay:.62s}
-  body.go .d3{animation-delay:.8s}
-  @keyframes fadeUp{to{opacity:1;transform:none}}
-  .rotator{display:inline-block;position:relative;color:var(--accent);font-style:italic;min-width:9.5ch;vertical-align:bottom}
+  .stage h1 .row{display:block}
+  .hero-thesis{margin-top:30px;max-width:560px;font-size:clamp(18px,1.7vw,22px);line-height:1.5}
+  .rotator{display:inline-block;position:relative;color:var(--accent-soft);font-style:italic;vertical-align:bottom}
   .rotator span{
     position:absolute;left:0;top:0;opacity:0;transform:translateY(60%);
     transition:opacity .45s ease, transform .45s ease;white-space:nowrap;
   }
   .rotator span.on{position:relative;opacity:1;transform:none}
   .rotator span.off{opacity:0;transform:translateY(-60%)}
-  .hero-tags{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
-  a.tag{
-    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;
-    border:1px solid var(--line);padding:8px 14px;border-radius:999px;
-    color:var(--ink);display:inline-flex;align-items:center;gap:8px;
-    transition:border-color .25s ease, color .25s ease;
+  .scene .pair{display:flex;gap:12px;align-items:baseline}
+  .scene .pair .en{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:17px}
+  .scene .pair .it{font-style:italic;font-size:17px;color:var(--accent-soft)}
+  .scene h2{
+    margin-top:14px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;
+    font-size:clamp(34px,4.8vw,64px);line-height:.98;letter-spacing:-.025em;text-wrap:balance;
   }
-  a.tag .arr{color:var(--accent)}
-  a.tag:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
-  a.tag.blue{border-color:var(--accent);color:var(--accent)}
-  .tag-hint{
-    margin-top:12px;font-family:"IBM Plex Mono",monospace;font-size:11px;
-    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);opacity:.75;
+  .scene .say{margin-top:20px;font-size:clamp(17.5px,1.5vw,20px);line-height:1.55;max-width:46ch}
+  .scene .more{
+    display:inline-block;margin-top:22px;padding:4px 0;color:inherit;font-size:18px;
+    text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px;
   }
+  .scroll-cue{display:none}
+
+  .stage.live{height:640vh;margin-top:calc(var(--bar,54px) * -1)}
+  .live .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .live canvas,.live .sheet,.live .glow{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .live canvas{z-index:3}
+  .live .sheet{z-index:1}
+  .live .mark{position:absolute;left:0;width:1px;height:1px;scroll-margin-top:0}
+  .live .scene{
+    position:absolute;z-index:4;padding:0;margin:0;border:none;will-change:transform,opacity;
+    width:min(540px,41vw);top:50%;
+  }
+  .live .scene.left{left:max(5vw,calc(50vw - 600px))}
+  .live .scene.right{right:max(5vw,calc(50vw - 600px))}
+  .live .scene .in{transform:translateY(-50%)}
+  .live .scene.day{color:var(--ink)}
+  .live .scene.day .it{color:#A04A2B}
+  .live .open{inset:0;width:auto;max-width:none;z-index:auto;will-change:auto}
+  .live .open .in{transform:none;position:static}
+  .live h1{position:absolute;z-index:2;left:4vw;top:50%;margin-top:-.92em;will-change:transform,opacity;white-space:nowrap}
+  .live h1 .row{width:max-content}
+  .live .open .hero-thesis{position:absolute;z-index:4;left:4.6vw;bottom:44px;margin:0;will-change:transform,opacity}
+  .live .scroll-cue{
+    display:flex;align-items:center;gap:12px;position:absolute;z-index:4;right:4.6vw;bottom:46px;
+    font-style:italic;font-size:19px;
+  }
+  .scroll-cue i{display:block;width:1.5px;height:44px;background:rgba(250,249,245,.25);position:relative;overflow:hidden}
+  .scroll-cue i::after{content:"";position:absolute;left:0;top:-50%;width:100%;height:50%;background:var(--accent);animation:drip 1.8s cubic-bezier(.6,0,.3,1) infinite}
+  @keyframes drip{to{top:110%}}
+  .live .rail{display:flex;gap:28px;position:absolute;z-index:5;left:50%;bottom:26px;transform:translateX(-50%);transition:opacity .4s ease}
+  .rail button{
+    background:none;border:none;color:inherit;cursor:pointer;padding:12px 0;white-space:nowrap;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:14px;opacity:.62;transition:opacity .3s ease;
+  }
+  .rail button::before{content:"";display:block;height:2px;margin-bottom:8px;background:currentColor;opacity:.3}
+  .rail button{position:relative;min-width:92px;text-align:left}
+  .rail button::after{content:"";position:absolute;left:0;top:12px;height:2px;width:100%;background:var(--accent);transform:scaleX(var(--f,0));transform-origin:left}
+  .rail button[aria-current="true"]{opacity:1}
+  @media (max-aspect-ratio:21/20), (max-width:820px) and (min-height:521px){
+    .live h1{left:20px;top:calc(var(--bar,54px) + 22px);margin-top:0}
+    .live .open .hero-thesis{left:20px;right:84px;bottom:28px;font-size:clamp(16.5px,4.4vw,24px);line-height:1.45}
+    .live .scroll-cue{right:22px;bottom:32px;flex-direction:column;font-size:16px;gap:8px}
+    .live .scene.left,.live .scene.right{left:20px;right:20px;width:auto;max-width:600px;top:auto;bottom:84px}
+    .live .open{inset:0!important;max-width:none!important}
+    .live .scene .in{transform:none}
+    .scene h2{font-size:clamp(31px,9vw,60px)}
+    .scene .say{margin-top:14px;font-size:clamp(16.5px,4.3vw,21px);line-height:1.48}
+    .scene .more{margin-top:14px}
+    .live .rail{left:20px;right:20px;transform:none;gap:8px;bottom:14px}
+    .rail button{flex:1;min-width:0;padding:14px 0 10px;font-size:12.5px}
+    .rail button::after{top:14px}
+  }
+  @media (max-height:520px) and (min-aspect-ratio:21/20){
+    .scene h2{font-size:26px;margin-top:6px}
+    .scene .say{font-size:15px;margin-top:10px;line-height:1.4}
+    .scene .more{margin-top:8px;font-size:15px}
+    .live .rail,.live .scroll-cue{display:none}
+    .live .open .hero-thesis{font-size:14.5px;bottom:14px}
+  }
+
+  /* bar goes dark while the stage is behind it */
+  header.top{transition:background .5s ease,color .5s ease,border-color .5s ease}
+  header.top.night{background:rgba(31,30,27,.55);color:var(--paper);border-color:var(--line-dark)}
+  header.top.night nav.site a{color:var(--paper)}
+  header.top.night .wordmark b{color:var(--accent-soft)}
+  header.top.night nav.site a.active{color:var(--accent-soft)}
 
   /* =================== TICKER =================== */
   .ticker{border-bottom:1px solid var(--line);overflow:hidden;background:var(--ink);color:var(--paper)}
@@ -206,7 +215,7 @@
   @media (max-width:820px){.story-grid{grid-template-columns:1fr;gap:36px}}
   .story p{font-size:clamp(19px,2.2vw,22px);line-height:1.66}
   .story p + p{margin-top:20px}
-  .story p:first-of-type::first-letter{
+  .story .kicker + p::first-letter{
     font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
     font-size:3.4em;line-height:.8;float:left;
     padding:6px 12px 0 0;color:var(--accent);
@@ -476,30 +485,21 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
-    h1 .row span{transform:none}
-    .stagger,.reveal,.factfile div{opacity:1!important;transform:none!important}
+    .reveal,.factfile div{opacity:1!important;transform:none!important}
     .label::after{transform:translateY(-4px) scaleX(1)}
     .rotator span{position:relative;opacity:1;transform:none}
     .rotator span:not(:first-child){display:none}
-    #intro .intro-enter{opacity:1}
     .numeral{position:static}
   }
 </style>
 </head>
 <body>
 
-<button id="intro" aria-label="Entering site — click to skip">
-  <div class="intro-inner">
-    <div class="intro-line"><span id="type"></span><span class="caret"></span></div>
-    <div class="intro-bar"></div>
-    <div class="intro-enter"><span class="ring"></span>Entering site · click to skip</div>
-  </div>
-</button>
-
 <header class="top">
   <div class="wrap">
     <div class="wordmark">S. GABRIELE <b>// 2LT</b></div>
     <nav class="site" aria-label="Site">
+      <a href="#strengths">Strengths</a>
       <a href="#story">Story</a>
       <a href="#dossier">Dossier</a>
       <a href="#record">Record</a>
@@ -513,44 +513,47 @@
 </header>
 
 <main>
-  <div class="hero">
-    <svg class="reticle" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <g class="ring">
-        <circle cx="210" cy="210" r="200" fill="none" stroke="#6E6E69" stroke-width="1" stroke-dasharray="4 10" opacity=".55"/>
-        <circle cx="210" cy="210" r="150" fill="none" stroke="#6E6E69" stroke-width="1" opacity=".3"/>
-      </g>
-      <circle cx="210" cy="210" r="90" fill="none" stroke="#D4A27F" stroke-width="1" opacity=".5"/>
-      <line x1="210" y1="0" x2="210" y2="120" stroke="#6E6E69" stroke-width="1" opacity=".35"/>
-      <line x1="210" y1="300" x2="210" y2="420" stroke="#6E6E69" stroke-width="1" opacity=".35"/>
-      <line x1="0" y1="210" x2="120" y2="210" stroke="#6E6E69" stroke-width="1" opacity=".35"/>
-      <line x1="300" y1="210" x2="420" y2="210" stroke="#6E6E69" stroke-width="1" opacity=".35"/>
-      <circle cx="210" cy="210" r="3" fill="#C15F3C"/>
-    </svg>
-    <div class="wrap">
-      <p class="geo stagger d1">Berkeley, CA <span class="dot">·</span> 37.87° N, 122.27° W <span class="dot">·</span> Reporting for duty in AI safety</p>
-      <h1 aria-label="Samuele Gabriele">
-        <span class="row"><span>Samuele</span></span>
-        <span class="row"><span>Gabriele<span class="soft">.</span></span></span>
-      </h1>
-      <p class="hero-thesis stagger d2">
-        Operational discipline from the <em>Army</em>. Analytical precision from the <em>law</em>.
-        A writer's care for getting the words right. All of it pointed at one problem:
-        helping the people working to make AI development go well — through
-        <span class="rotator" id="rotator">
-          <span class="on">operations</span>
-          <span>coordination</span>
-          <span>logistics</span>
-          <span>program design</span>
-          <span>writing</span>
-        </span>.
-      </p>
-      <div class="hero-tags stagger d3">
-        <a class="tag blue" href="#d-ops">AI Safety &amp; Program Operations <span class="arr">↓</span></a>
-        <a class="tag" href="#d-army">Second Lieutenant, CA Army National Guard <span class="arr">↓</span></a>
-        <a class="tag" href="#d-law">B.S. Legal Studies, USC '26 · A.S. VFMC '24 <span class="arr">↓</span></a>
-        <a class="tag" href="#d-pen">Published Author <span class="arr">↓</span></a>
-      </div>
-      <p class="tag-hint stagger d3">↑ Tap any badge to open its chapter</p>
+  <!-- =================== STAGE: STRENGTHS =================== -->
+  <div class="stage" id="stage">
+    <div class="pin">
+      <div class="sheet" id="sheet"></div>
+      <div class="scene open" data-scene="0"><div class="in">
+        <h1 aria-label="Samuele Gabriele"><span class="row">Samuele</span><span class="row">Gabriele</span></h1>
+        <p class="hero-thesis">Army officer, legal mind, published writer. I bring all three to the people working to make AI go well, through <span class="rotator" id="rotator"><span class="on">operations</span><span>coordination</span><span>logistics</span><span>program design</span><span>writing</span></span>.</p>
+        <span class="scroll-cue" aria-hidden="true">Scroll<i></i></span>
+      </div></div>
+      <canvas id="forge" aria-hidden="true"></canvas>
+      <span class="mark" id="strengths"></span>
+      <div class="scene left" data-scene="1"><div class="in">
+        <div class="pair"><span class="en">Operations</span><span class="it">Le operazioni</span></div>
+        <h2>I keep operations on course</h2>
+        <p class="say">As an Army officer I plan it, brief it, run it and write up what we learned. During the 2025 Los Angeles wildfires that meant coordinating with law enforcement, emergency services and federal partners while conditions kept moving.</p>
+        <a class="more" href="#d-army">Read the Army chapter</a>
+      </div></div>
+      <div class="scene right" data-scene="2"><div class="in">
+        <div class="pair"><span class="en">Law and policy</span><span class="it">Diritto e politiche</span></div>
+        <h2>I weigh the evidence first</h2>
+        <p class="say">My USC Legal Studies degree is built on policy analysis, constitutional law and evidence, with coursework on the law and ethics of AI. As a legal intern I held that accuracy across a high volume of files, on deadline.</p>
+        <a class="more" href="#d-law">Read the law chapter</a>
+      </div></div>
+      <div class="scene left day" data-scene="3"><div class="in">
+        <div class="pair"><span class="en">Writing</span><span class="it">La scrittura</span></div>
+        <h2>I write what&nbsp;people can act on</h2>
+        <p class="say">A published poetry collection, a first-place Dante Alighieri prize and a thesis on international human rights law. The same care goes into an order, a briefing or a one-line email.</p>
+        <a class="more" href="#d-pen">Read the writing chapter</a>
+      </div></div>
+      <div class="scene right" data-scene="4"><div class="in">
+        <div class="pair"><span class="en">Frontier AI</span><span class="it">L'intelligenza artificiale</span></div>
+        <h2>I have worked inside an AI lab</h2>
+        <p class="say">At Physical Intelligence, a San Francisco lab building foundation models for robots, I ran the hardware and generated the data the models learn from. Now I want to run the operations behind AI safety.</p>
+        <a class="more" href="#d-ops">Read the AI chapter</a>
+      </div></div>
+      <nav class="rail" id="rail" aria-label="Strengths">
+        <button type="button" data-go="1">Operations</button>
+        <button type="button" data-go="2">Law</button>
+        <button type="button" data-go="3">Writing</button>
+        <button type="button" data-go="4">AI</button>
+      </nav>
     </div>
   </div>
 
@@ -960,39 +963,422 @@ and engineering teams, where operational discipline meets frontier AI.</p></div>
 <script>
 (function(){
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const intro = document.getElementById('intro');
 
-  // ---------- intro: types, then waits for the click ----------
-  function start(){ document.body.classList.add('go'); }
-  let dismissed = false;
-  function lift(){
-    if (dismissed) return; dismissed = true;
-    intro.classList.add('lift');
-    start();
-    setTimeout(()=>intro.remove(), 1000);
-  }
-  if (reduced){
-    document.getElementById('type').textContent =
-      "// GABRIELE, SAMUELE — 2LT, CA ARNG — BERKELEY, CA";
-    intro.classList.add('ready');
-    setTimeout(lift, 1200);
-  } else {
-    const msg = "// GABRIELE, SAMUELE — 2LT, CA ARNG — BERKELEY, CA — REPORTING IN";
-    const type = document.getElementById('type');
-    let i = 0;
-    const t = setInterval(()=>{
-      type.textContent = msg.slice(0, ++i);
-      if (i >= msg.length){
-        clearInterval(t);
-        intro.classList.add('ready');
-        setTimeout(lift, 2000);
+  // ---------- stage: one brass object, re-forged by scroll ----------
+  // Raw WebGL, no libraries (the CSP blocks external scripts). Each shape is a
+  // signed distance field; between scenes the first melts into a molten core and
+  // the next is cast out of it. Falls back to plain readable text if WebGL is
+  // missing or the visitor prefers reduced motion.
+  const stage = document.getElementById('stage');
+  const topBar = document.querySelector('header.top');
+  let stageGo = null;
+  (function(){
+    if (reduced) return;
+    const canvas = document.getElementById('forge');
+    const gl = canvas.getContext('webgl', {alpha:true, premultipliedAlpha:true, antialias:false, powerPreference:'high-performance'});
+    if (!gl) return;
+
+    const HEAD = `precision highp float;
+uniform vec2 uRes; uniform vec2 uOff; uniform float uUnit,uDist,uT,uTime,uNeedle,uTilt,uGrip,uDay;
+uniform mat3 uRot; uniform vec3 uBg;
+#define PI 3.14159265
+float sat(float x){return clamp(x,0.,1.);}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float cyl(float r,float h,float rr,float R,float H){vec2 d=vec2(r-R,abs(h)-H)+rr;return min(max(d.x,d.y),0.)+length(max(d,0.))-rr;}
+float seg(vec3 p,vec3 a,vec3 b){vec3 q=p-a,c=b-a;return length(q-c*sat(dot(q,c)/dot(c,c)));}
+float seg2(vec2 p,vec2 a,vec2 b){vec2 q=p-a,c=b-a;return length(q-c*sat(dot(q,c)/dot(c,c)));}
+float box(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+float ext(float d,float z,float h,float r){vec2 w=vec2(d,abs(z)-h)+r;return min(max(w.x,w.y),0.)+length(max(w,0.))-r;}
+const vec3 BRASS=vec3(.98,.60,.29), GRAPH=vec3(.17,.165,.16), CORAL=vec3(.56,.13,.05), IVORY=vec3(.84,.77,.64), INK=vec3(.012,.011,.010);
+`;
+    // each shape: distance, and material (rgb, metalness)
+    const SHAPES = {
+      compass: `
+float needleD(vec3 p){vec2 q=abs(rot(uNeedle)*p.xy);float d=(q.x*.62+q.y*.095-.0589)/.6272;return ext(d,p.z-.125,.018,.008);}
+float F(vec3 p){p.y+=.13;float r=length(p.xy);
+ float a=atan(p.y,p.x);
+ float c=cyl(r,p.z,.045,1.,.15);
+ c+=.011*smoothstep(.93,.99,r)*smoothstep(.13,.09,abs(p.z))*cos(a*72.);
+ c=max(c,-cyl(r,p.z-.2,.02,.83,.16));
+ c=min(c,length(vec2(r-.875,p.z-.145))-.022);
+ float d=min(c,needleD(p));
+ d=min(d,length(vec3(p.xy,(p.z-.14)*1.3))-.062);
+ d=min(d,cyl(length(p.xz),p.y-1.06,.025,.1,.1));
+ vec3 q=p-vec3(0,1.31,0);d=min(d,length(vec2(length(q.xy)-.19,q.z))-.036);
+ return d;}
+vec4 M(vec3 p){p.y+=.13;float r=length(p.xy);
+ if(needleD(p)<.009&&r>.06){vec2 q=rot(uNeedle)*p.xy;return q.y>0.?vec4(CORAL,.25):vec4(INK,.3);}
+ if(r<.826&&p.z>-.1&&p.z<.075){
+  float a=atan(p.y,p.x);vec3 c=IVORY;
+  float t=abs(fract(a/(2.*PI)*72.+.5)-.5)/72.*2.*PI*r;
+  float big=abs(fract(a/(2.*PI)*8.+.5)-.5)/8.*2.*PI*r;
+  c=mix(c,INK,smoothstep(.010,.004,t)*step(.70,r)*step(r,.77)*.8);
+  c=mix(c,INK,smoothstep(.018,.010,big)*step(.62,r)*step(r,.77));
+  c=mix(c,INK,smoothstep(.008,.002,abs(r-.795))*.8);
+  vec2 s=abs(p.xy);float st=min(s.x,s.y)*.5+max(s.x,s.y)*.13-.066;
+  vec2 e=abs(rot(PI/4.)*p.xy);float st2=min(e.x,e.y)*.36+max(e.x,e.y)*.13-.045;
+  c=mix(c,vec3(.72,.56,.40),smoothstep(.003,-.003,st2));
+  c=mix(c,(p.x*p.y*(s.x-s.y)>0.)?vec3(.36,.25,.18):vec3(.62,.44,.30),smoothstep(.003,-.003,st));
+  return vec4(c,0.);}
+ return vec4(BRASS,1.);}`,
+      scales: `
+float F(vec3 p){p.y+=.02;float rx=length(p.xz);
+ float w=mix(.075,.042,sat((p.y+1.)/1.7))+.02*exp(-60.*pow(p.y+.55,2.))+.02*exp(-60.*pow(p.y-.45,2.));
+ float d=max(rx-w,abs(p.y+.12)-.95);
+ d=min(d,cyl(rx,p.y+1.08,.03,.52,.05));d=min(d,cyl(rx,p.y+1.,.03,.34,.045));
+ d=min(d,cyl(rx,p.y+.93,.03,.16,.06));
+ d=min(d,length(p-vec3(0,1.0,0))-.085);
+ d=min(d,cyl(length(p.xy-vec2(0,.82)),p.z,.02,.115,.075));
+ vec3 b=p-vec3(0,.82,0);b.xy=rot(uTilt)*b.xy;
+ float bx=abs(b.x);float by=b.y-.07*sin(min(bx,.98)/.98*PI);
+ d=min(d,(length(vec2(by,b.z))-mix(.05,.028,sat(bx)))*.8+max(bx-.98,0.));
+ float sx=p.x<0.?-1.:1.;
+ vec2 e=vec2(sx*.95*cos(uTilt),.82+sx*.95*sin(uTilt));
+ vec3 q=p-vec3(e,0.);
+ d=min(d,length(vec2(length(q.xy)-.05,q.z))-.016);
+ float an=atan(q.z,q.x);an=mod(an+PI/3.,2.*PI/3.)-PI/3.;float qr=length(q.xz);
+ vec3 f=vec3(qr*cos(an),q.y,qr*sin(an));
+ d=min(d,seg(f,vec3(0,-.05,0),vec3(.41,-.98,0))-.011);
+ float bowl=abs(length(q-vec3(0,-.80,0))-.45)-.014;
+ bowl=max(bowl,q.y+.98);
+ d=min(d,bowl);
+ d=min(d,length(vec2(qr-.413,q.y+.98))-.022);
+ return d;}
+vec4 M(vec3 p){return vec4(BRASS,1.);}`,
+      nib: `
+float wid(float y){return y<.05?mix(.012,.47,pow(sat((y+1.35)/1.4),.82)):mix(.47,.33,smoothstep(.05,.62,y));}
+float F(vec3 p){
+ float R=.56;vec3 q=p;float a=atan(q.x,q.z+R);float r=length(vec2(q.x,q.z+R));
+ float x=a*R;float s=abs(r-R)-.022;
+ float o=(abs(x)-wid(p.y))*.82;o=max(o,-p.y-1.35);o=max(o,p.y-.95);
+ float n=max(s,o);n=length(max(vec2(s,o)+.015,0.))+min(max(s,o)+.015,0.)-.015;
+ n=max(n,-(length(vec2(x,p.y+.02))-.075));
+ n=max(n,-max(abs(x)-.0075,max(p.y+.05,-p.y-1.4)));
+ float g=abs(o+.075);n+=.010*smoothstep(.016,.0,g)*step(0.,p.z+R);
+ float ry=length(p.xz-vec2(0,-.36));
+ float feed=max(length(vec2(p.x,(p.z+.30)*.9))-mix(.05,.24,sat((p.y+1.)/1.)),max(-p.y-.98,p.y-.8));
+ float d=min(n*.8,feed*.8);
+ d=min(d,cyl(ry,p.y-1.18,.05,.43,.42));
+ d=min(d,cyl(ry,p.y-.80,.02,.455,.045));
+ d=min(d,cyl(ry,p.y-1.50,.02,.455,.03));
+ return d;}
+vec4 M(vec3 p){float ry=length(p.xz-vec2(0,-.36));
+ if(p.y>.76){if(abs(p.y-.80)<.05||abs(p.y-1.50)<.034)return vec4(BRASS,1.);return vec4(INK*1.1,.0);}
+ float r=length(vec2(p.x,p.z+.56));if(r<.525)return vec4(INK,.0);
+ return vec4(BRASS,1.);}`,
+      gripper: `
+float ball(vec3 p){return length(p-vec3(0,-.80,0))-.235;}
+float body(vec3 p){float rx=length(p.xz);
+ float d=cyl(rx,p.y-1.12,.03,.27,.30);
+ d=min(d,box(p-vec3(0,.56,0),vec3(.60,.17,.24),.06));
+ return d;}
+float F(vec3 p){float d=body(p);float rx=length(p.xz);
+ d=min(d,cyl(rx,p.y-.80,.02,.33,.05));d=min(d,cyl(rx,p.y-1.24,.02,.30,.035));
+ vec3 q=vec3(abs(p.x),p.yz);
+ vec2 A=vec2(.46,.50),B=mix(vec2(.98,-.02),vec2(.80,-.10),uGrip),C=mix(vec2(.74,-.66),vec2(.36,-.66),uGrip),D=C+vec2(-.02,-.34);
+ float l=ext(seg2(q.xy,A,B)-.082,abs(q.z)-.15,.032,.012);
+ l=min(l,ext(seg2(q.xy,B,C)-.075,q.z,.10,.02));
+ l=min(l,ext(seg2(q.xy,C,D)-.07,q.z,.15,.03));
+ l=min(l,cyl(length(q.xy-A),q.z,.02,.12,.215));
+ l=min(l,cyl(length(q.xy-B),q.z,.02,.11,.215));
+ l=min(l,cyl(length(q.xy-C),q.z,.02,.085,.17));
+ d=min(d,l);
+ return min(d,ball(p));}
+vec4 M(vec3 p){if(ball(p)<.010)return vec4(CORAL*1.05,.0);
+ if(body(p)<.010)return vec4(GRAPH*.45,.4);
+ return vec4(BRASS,1.);}`
+    };
+    const TAIL = `
+float core(vec3 p){
+ float s=sin(PI*sat(uT));float r=-.42+1.22*sqrt(s);
+ vec3 q=rot3(p);
+ float d=length(p*vec3(1.,.86,1.))-r;
+ d+=s*.10*(sin(q.x*3.6+uTime*1.1)*sin(q.y*3.1-uTime*.8+1.)+sin(q.z*4.2+uTime*.9)*sin(q.x*2.7+2.));
+ return d;}
+float map(vec3 p){
+ if(uT<.002)return A_F(p);
+ if(uT>.998)return B_F(p);
+ float s=sin(PI*sat(uT));float ca=1.+1.5*smoothstep(.10,.50,uT),cb=1.+1.5*smoothstep(.90,.50,uT);
+ float a=A_F(p*ca)/ca+.7*smoothstep(.22,.52,uT);
+ float b=B_F(p*cb)/cb+.7*smoothstep(.78,.48,uT);
+ float k=.03+.34*s;return smin(smin(a,b,k),core(p),k)*.80;}
+vec4 mat(vec3 p){
+ float ca=1.+1.5*smoothstep(.10,.50,uT),cb=1.+1.5*smoothstep(.90,.50,uT);
+ vec4 a=uT>.998?vec4(0):A_M(p*ca),b=uT<.002?vec4(0):B_M(p*cb);
+ vec4 m=mix(a,b,step(.5,uT));
+ float h=smoothstep(.04,.20,uT)*smoothstep(.96,.80,uT);
+ return mix(m,vec4(BRASS,1.),h);}
+float soft(float x,float a,float b){return smoothstep(a,b,x);}
+vec3 env(vec3 d,float ro){
+ float up=d.y*.5+.5;
+ vec3 g=mix(uBg*.10+.012,uBg*.55+.10,smoothstep(.15,.95,up));
+ g=mix(g,vec3(.62,.58,.52)*(.35+.65*up),uDay*.55);
+ float w=.05+ro*.35;
+ // overhead key panel
+ float k=soft(d.y,.50-w,.50+w)*soft(.62,abs(d.x+.22)-w,abs(d.x+.22)+w);
+ // left strip, right rim
+ float az=atan(d.x,d.z);
+ float s1=soft(.20,abs(az+1.25)-w,abs(az+1.25)+w)*soft(.75,abs(d.y)-w,abs(d.y)+w);
+ float s2=soft(.10,abs(az-1.65)-w,abs(az-1.65)+w)*soft(.85,abs(d.y)-w,abs(d.y)+w);
+ float fr=soft(.16,abs(az-.42)-w,abs(az-.42)+w)*soft(d.y,-.45-w,-.45+w)*soft(.2,d.y-w,d.y+w);
+ g+=vec3(1.,.95,.88)*k*1.9+vec3(1.,.90,.78)*s1*1.25+vec3(1.,.62,.42)*s2*1.7+vec3(1.,.93,.85)*fr*.42;
+ g*=mix(1.,.45,soft(-.05,d.y-.25,d.y+.25)*(1.-uDay*.7));
+ return g;}
+vec3 nor(vec3 p){vec2 e=vec2(1.,-1.)*.0016;
+ return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx));}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*uRes)/uUnit-uOff;
+ vec3 ro=vec3(0,0,uDist),rd=normalize(vec3(uv,-2.4));
+ float b=dot(ro,rd),c=dot(ro,ro)-1.80*1.80,h=b*b-c;
+ if(h<0.){gl_FragColor=vec4(0);return;}
+ h=sqrt(h);float t=max(-b-h,.05),tm=-b+h;
+ vec3 o=ro*uRot,v=rd*uRot;
+ float px=1./(uUnit*2.4),d=0.,cov=1e3,tc=t;bool hit=false;
+ for(int i=0;i<88;i++){
+  d=map(o+v*t);
+  float q=d/(t*px);
+  if(q<cov){cov=q;tc=t;}
+  if(d<.0004*t){hit=true;break;}
+  t+=d*.88;if(t>tm)break;}
+ float al=1.;
+ if(!hit){al=sat(1.-cov);if(al<.01){gl_FragColor=vec4(0);return;}t=tc;}
+ vec3 p=o+v*t,n=nor(p);
+ n=dot(n,v)>0.?normalize(n-v*dot(n,v)*1.02):n;
+ vec4 m=mat(p);
+ vec3 nw=uRot*n,rw=reflect(rd,nw);
+ float ao=0.,sc=1.;for(int i=1;i<5;i++){float l=.055*float(i);ao+=(l-map(p+n*l))*sc;sc*=.72;}ao=sat(1.-1.9*ao);
+ float occ=mix(1.,sat(map(p+(rw*uRot)*.22)/.16),.5);
+ float fr=pow(1.-sat(dot(-rd,nw)),5.);
+ vec3 F0=mix(vec3(.045),m.rgb,m.a);
+ vec3 rf=mix(env(rw,.12),env(rw,1.),.32);
+ vec3 spec=rf*(F0+(1.-F0)*fr)*occ;
+ float key=sat(dot(nw,normalize(vec3(-.45,.75,.65))));
+ vec3 dif=m.rgb*(1.-m.a)*(key*.95+.24+.18*nw.y+uDay*.2);
+ vec3 col=(spec*mix(.6,1.55,m.a)+dif)*mix(.35,1.,ao);
+ col+=m.rgb*m.a*(.05+.10*uDay)*ao;
+ col=col*(1.+col*.12)/(1.+col*.52);
+ col=pow(col*vec3(1.05,.955,.90),vec3(.4545));
+ col=mix(col,col*col*(3.-2.*col),.38);
+ gl_FragColor=vec4(col*al,al);}`;
+    const ROT3 = `vec3 rot3(vec3 p){p.xz=rot(.6+uTime*.12)*p.xz;p.xy=rot(.5)*p.xy;return p;}\n`;
+    const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    const order = ['compass','scales','nib','gripper'];
+    const ns = (src, k) => src.replace(/\b(F|M|needleD|wid|ball|body)\(/g, k + '_$1(');
+
+    const U = ['uRes','uOff','uUnit','uDist','uT','uTime','uNeedle','uTilt','uGrip','uDay','uRot','uBg'];
+    const programs = [];
+    function begin(i){
+      const vs = gl.createShader(gl.VERTEX_SHADER), fs = gl.createShader(gl.FRAGMENT_SHADER);
+      gl.shaderSource(vs, VERT);
+      gl.shaderSource(fs, HEAD + ROT3 + ns(SHAPES[order[i]],'A') + ns(SHAPES[order[i+1]],'B') + TAIL);
+      gl.compileShader(vs); gl.compileShader(fs);
+      const p = gl.createProgram();
+      gl.attachShader(p, vs); gl.attachShader(p, fs);
+      gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p);
+      programs[i] = {p, fs, u:null};
+    }
+    function ready(i){
+      const g = programs[i];
+      if (g.u) return true;
+      if (!gl.getProgramParameter(g.p, gl.LINK_STATUS)){
+        console.warn('stage shader', gl.getShaderInfoLog(g.fs)); return false;
       }
-    }, 26);
-  }
-  intro.addEventListener('click', lift);
-  intro.addEventListener('keydown', (e)=>{
-    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); lift(); }
-  });
+      g.u = {}; U.forEach(n => g.u[n] = gl.getUniformLocation(g.p, n));
+      return true;
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    begin(0); if (!ready(0)) return;
+    begin(1); begin(2);
+
+    stage.classList.add('live');
+    const mark = document.getElementById('strengths');
+    stage.appendChild(mark);
+    const scenes = Array.from(stage.querySelectorAll('.scene'));
+    const h1 = stage.querySelector('h1'), rows = h1.querySelectorAll('.row');
+    const thesis = stage.querySelector('.hero-thesis'), cue = stage.querySelector('.scroll-cue');
+    const sheet = document.getElementById('sheet'), rail = document.getElementById('rail');
+    const railBtns = Array.from(rail.children);
+    const SPAN = 4.3;               // scenes 0..4, plus a short hold on the last
+    const clamp = (x,a,b)=>Math.min(b,Math.max(a,x));
+    const ss = (a,b,x)=>{ x = clamp((x-a)/(b-a),0,1); return x*x*(3-2*x); };
+    const mix = (a,b,t)=>a+(b-a)*t;
+
+    // pose per scene: x,y (screen units), distance, rotation x/y/z
+    const WIDE = [
+      {x:.50,y:-.01,d:8.0,rx:-.34,ry:-.50,rz:-.10},
+      {x:.46,y:-.01,d:7.3,rx:-.62,ry:-.42,rz:.16},
+      {x:-.46,y:0,d:8.3,rx:.16,ry:.42,rz:0},
+      {x:.46,y:-.01,d:7.7,rx:.10,ry:-.55,rz:-.55},
+      {x:-.46,y:0,d:8.2,rx:.12,ry:.48,rz:0}];
+    // phones: y and distance are measured in size() from the space above the text
+    const TALL = WIDE.map(p => ({...p, x:0}));
+    const REACH = [2.25,2.4,2.55,2.8,2.8];
+    const INKC=[31,30,27], EMBER=[74,30,17], WINE=[104,40,22];
+    const rgb = c => 'rgb(' + c.map(Math.round).join(',') + ')';
+    const mixc = (a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+
+    let W=0,H=0,tall=false,scale=1,travel=1,topY=0;
+    function pixels(){
+      const phone = Math.min(W,H) < 600;
+      const want = Math.min(window.devicePixelRatio||1, 2);
+      const budget = (phone ? 820e3 : 2300e3) * scale;
+      const r = Math.min(want, Math.sqrt(budget/(W*H)));
+      const cw = Math.round(W*r), ch = Math.round(H*r);
+      if (canvas.width !== cw || canvas.height !== ch){ canvas.width = cw; canvas.height = ch; }
+    }
+    function size(){
+      stage.style.setProperty('--bar', topBar.offsetHeight + 'px');
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      tall = window.matchMedia('(max-aspect-ratio:21/20), (max-width:820px) and (min-height:521px)').matches;
+      // set the name to an exact width, whatever font actually loaded
+      h1.style.fontSize = '100px';
+      const nat = Math.max(...Array.from(rows, x => x.offsetWidth));
+      h1.style.fontSize = Math.min(100*(tall ? Math.min(W-40,620) : W*.60)/nat, H*(tall?.15:.30)) + 'px';
+      if (tall){
+        const unit = Math.min(W*1.06, H*.60), bar = topBar.offsetHeight;
+        TALL.forEach((p,i)=>{
+          const el = i ? scenes[i] : thesis;
+          const top = i ? bar+8 : h1.offsetTop + h1.offsetHeight*.90, bot = el.offsetTop - (i ? 14 : 18);
+          const room = Math.min(bot-top, W*.92);
+          p.y = 1 - (top+bot)/H;
+          p.d = REACH[i]*2.4*unit/Math.max(room,120) + .7;
+        });
+      }
+      travel = stage.offsetHeight - H; topY = stage.offsetTop;
+      mark.style.top = (travel / SPAN) + 'px';
+      pixels();
+    }
+    const target = ()=> clamp((window.scrollY - topY) / travel, 0, 1) * SPAN;
+    stageGo = k => window.scrollTo({top: topY + travel * k / SPAN + 1, behavior:'smooth'});
+
+    let mx=0,my=0,px=0,py=0;
+    if (window.matchMedia('(hover:hover)').matches)
+      window.addEventListener('pointermove', e=>{ mx = e.clientX/W*2-1; my = e.clientY/H*2-1; }, {passive:true});
+
+    // full 3x3, column-major, R = Rz * Rx * Ry
+    function matrix(rx,ry,rz){
+      const a=Math.cos(rx),b=Math.sin(rx),c=Math.cos(ry),d=Math.sin(ry),e=Math.cos(rz),f=Math.sin(rz);
+      return [e*c-f*b*d, f*c+e*b*d, -a*d,  -f*a, e*a, b,  e*d+f*b*c, f*d-e*b*c, a*c];
+    }
+
+    let s = 0, sT = -1, t0 = 0;
+    function paint(now){
+      const T = now/1000, age = T - t0;
+      const k = Math.min(Math.floor(s), 3), f = s - k;
+      const e = ss(.22,.80,f);
+      // --- type
+      const out = ss(.06,.42,s);
+      rows[0].style.transform = 'translate3d(' + (-s*16) + 'vw,0,0)';
+      rows[1].style.transform = 'translate3d(' + (s*10) + 'vw,0,0)';
+      h1.style.opacity = 1-out;
+      thesis.style.opacity = cue.style.opacity = 1-ss(.02,.2,s);
+      thesis.style.transform = 'translate3d(0,' + (-s*120) + 'px,0)';
+      scenes.forEach((el,i)=>{
+        if (!i) return;
+        const q = i===4 ? Math.min(s-4,0) : s-i;
+        const a = 1 - ss(.16,.34,Math.abs(q));
+        el.style.opacity = a;
+        el.style.transform = 'translate3d(0,' + (-q*150) + 'px,0)';
+        el.style.pointerEvents = a > .5 ? '' : 'none';
+      });
+      thesis.style.pointerEvents = 'none';
+      // --- ground: ink, ember, wine, then a sheet of paper sweeps across and off
+      const g = s<1 ? mixc(INKC,EMBER,ss(.2,.9,s)) : s<2 ? mixc(EMBER,WINE,ss(1.2,1.9,s)) : s<3 ? WINE : mixc(WINE,INKC,ss(3,3.2,s));
+      const gx = 50 + (tall?0:1)*mix(P(k).x,P(k+1).x,e)*42, gy = tall ? 50-mix(P(k).y,P(k+1).y,e)*50 : 48;
+      const hot = s<3 ? mixc([122,52,30],[176,74,44],ss(.2,1.9,s)) : [104,46,28];
+      const glow = 'radial-gradient(' + (tall?'95vw 60vh':'52vw 74vh') + ' at ' + gx + '% ' + gy + '%,' + rgb(hot) + ' 0%,transparent 72%)';
+      const inn = ss(2.26,2.80,s), off = ss(3.24,3.80,s);
+      const band = (p,rev)=>{ const m = mix(-34,134,p), a = rev?'transparent':'#FAF9F5', b = rev?'#FAF9F5':'transparent';
+        return [a+' '+(m-26)+'%', (rev?'rgba(212,120,80,.85)':'rgba(212,120,80,.85)')+' '+(m)+'%', b+' '+(m+(rev?18:22))+'%']; };
+      let paper = '';
+      if (inn>0 && inn<1) paper = 'linear-gradient(78deg,' + band(inn,false).join(',') + '),';
+      else if (inn===1 && off===0) paper = 'linear-gradient(#FAF9F5,#FAF9F5),';
+      else if (off>0 && off<1) paper = 'linear-gradient(78deg,' + band(off,true).join(',') + '),';
+      sheet.style.background = paper + glow + ',' + rgb(g);
+      const day = inn*(1-off);
+      const past = window.scrollY - topY > travel + H - topBar.offsetHeight;
+      topBar.classList.toggle('night', !past && day < .55);
+      rail.style.color = day > .55 ? '#1F1E1B' : '#FAF9F5';
+      rail.style.opacity = ss(.35,.7,s); rail.style.pointerEvents = s>.5 ? '' : 'none';
+      const near = Math.round(s);
+      railBtns.forEach((b,i)=>{
+        b.style.setProperty('--f', clamp(s - i - .5, 0, 1));
+        b.setAttribute('aria-current', near === i+1 ? 'true' : 'false');
+      });
+      // --- object: hero->1 keeps the compass, 1->2 melts to scales, and so on
+      const pi = k===0 ? 0 : k-1, prog = programs[pi];
+      if (!prog || !ready(pi)) return;
+      const m = k===0 ? 0 : clamp((f-.24)/.52,0,1);
+      const A = P(k), B = P(k+1), arc = Math.sin(Math.PI*e);
+      px += (mx-px)*.06; py += (my-py)*.06;
+      const enter = 1 - Math.pow(1-clamp(age/1.5,0,1),4);
+      const spin = k===0 ? 0 : e*Math.PI*2*(k%2?1:-1);
+      const rx = mix(A.rx,B.rx,e) + Math.sin(T*.7)*.035 + py*.10 + (1-enter)*.9;
+      const ry = mix(A.ry,B.ry,e) + Math.sin(T*.5)*.07 + px*.16 + spin - (1-enter)*2.4;
+      const rz = mix(A.rz,B.rz,e);
+      const d = mix(A.d,B.d,e) - arc*(k===0?2.2:1.35) + (1-enter)*2.5;
+      const u = prog.u, r = canvas.width/W;
+      gl.viewport(0,0,canvas.width,canvas.height);
+      gl.useProgram(prog.p);
+      gl.uniform2f(u.uRes,canvas.width,canvas.height);
+      const unit = tall ? Math.min(W*1.06, H*.60) : Math.min(H, W*.62);
+      gl.uniform1f(u.uUnit,unit*r);
+      const ox = tall ? mix(A.x,B.x,e)*W*.5/unit : mix(A.x,B.x,e)*Math.min(W,1500)*.5/unit;
+      const oy = (tall ? mix(A.y,B.y,e)*H*.5/unit : mix(A.y,B.y,e)) + Math.sin(T*.9)*.008;
+      gl.uniform2f(u.uOff,ox,oy);
+      gl.uniform1f(u.uDist,d); gl.uniform1f(u.uT,m); gl.uniform1f(u.uTime,T%1000);
+      // needle: swings in like a real one, then settles toward the pointer
+      const settle = Math.exp(-age*.85)*Math.cos(age*4.2)*2.6;
+      gl.uniform1f(u.uNeedle, -.35 + settle + px*.7 + s*1.3 + Math.sin(T*1.7)*.025);
+      gl.uniform1f(u.uTilt, .20*Math.sin((s-2)*5.2)*(.35+Math.abs(s-2)) + .03*Math.sin(T*1.1));
+      gl.uniform1f(u.uGrip, ss(3.72,4.06,s));
+      gl.uniform1f(u.uDay, day);
+      const bg = mixc(g,[250,249,245],day);
+      gl.uniform3f(u.uBg, Math.pow(bg[0]/255,2.2), Math.pow(bg[1]/255,2.2), Math.pow(bg[2]/255,2.2));
+      gl.uniformMatrix3fv(u.uRot,false,matrix(rx,ry,rz));
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+    function P(i){ return (tall?TALL:WIDE)[i]; }
+
+    let running = false, last = 0, slow = 0, frames = 0, lost = false;
+    function loop(now){
+      if (!running) return;
+      const dt = Math.min(now-last, 100); last = now;
+      s += (target()-s) * (1-Math.exp(-dt/110));
+      if (Math.abs(target()-s) < .0004) s = target();
+      paint(now);
+      // lower the render resolution on devices that can't keep up
+      if (++frames > 20){
+        slow = slow*.94 + (dt>25?1:0)*.06;
+        if (slow > .55 && scale > .3){ scale *= .75; slow = 0; frames = 0; pixels(); }
+      }
+      requestAnimationFrame(loop);
+    }
+    function wake(on){
+      if (on && !running && !lost){ running = true; last = performance.now(); requestAnimationFrame(loop); }
+      else if (!on) running = false;
+    }
+    size();
+    s = target(); t0 = performance.now()/1000;
+    let seen = true;
+    new IntersectionObserver(es=>{ seen = es[es.length-1].isIntersecting; wake(seen && !document.hidden);
+      if (!seen) topBar.classList.remove('night'); }).observe(stage);
+    document.addEventListener('visibilitychange', ()=>wake(seen && !document.hidden));
+    window.addEventListener('resize', size);
+    window.addEventListener('load', size);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(size); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', size); }
+    canvas.addEventListener('webglcontextlost', e=>{ e.preventDefault(); lost = true; running = false;
+      stage.classList.remove('live'); topBar.classList.remove('night');
+      [h1,thesis,cue,...rows,...scenes].forEach(el=>el.removeAttribute('style')); });
+    railBtns.forEach(b=>b.addEventListener('click', ()=>stageGo(+b.dataset.go)));
+    // keyboard users: bring a strength into view when its link takes focus
+    scenes.forEach((el,i)=>el.addEventListener('focusin', ()=>{ if (i && Math.abs(target()-i) > .3) stageGo(i); }));
+    if (location.hash === '#strengths') stageGo(1);
+    wake(true);
+  })();
 
   // ---------- ticker ----------
   // SECURITY: duplicate via cloneNode instead of innerHTML self-concatenation
@@ -1044,6 +1430,7 @@ and engineering teams, where operational discipline meets frontier AI.</p></div>
     if (!/^#[A-Za-z][\w-]*$/.test(id)) return false;
     const target = document.querySelector(id);
     if (!target) return false;
+    if (id === '#strengths' && stage.classList.contains('live')){ stageGo(1); history.pushState(null,'',id); return true; }
     target.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
     history.pushState(null,'',id);
     const box = target.classList.contains('chapter') ? target : (target.closest('.chapter') || target);
@@ -1105,7 +1492,8 @@ and engineering teams, where operational discipline meets frontier AI.</p></div>
     const h = document.documentElement;
     const max = h.scrollHeight - h.clientHeight;
     bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-    rtb.classList.toggle('show', h.scrollTop > 600);
+    const pastStage = stage.classList.contains('live') ? stage.offsetHeight - 200 : 600;
+    rtb.classList.toggle('show', h.scrollTop > pastStage);
     spy();
   }
   document.addEventListener('scroll', onScroll, {passive:true});
