@@ -1077,7 +1077,7 @@ void main(){
     function pixels(){
       const phone = Math.min(W,H) < 600;
       const want = Math.min(window.devicePixelRatio||1, 2);
-      const budget = (phone ? 1100e3 : 3700e3) * scale;
+      const budget = (phone ? 1000e3 : 3000e3) * scale;
       CH = afloat ? canvas.clientHeight : H;
       const r = Math.min(want, Math.sqrt(budget/(W*CH)));
       const cw = Math.round(W*r), ch = Math.round(CH*r);
@@ -1320,6 +1320,15 @@ void main(){
     }
     function P(i){ return (tall?TALL:WIDE)[i]; }
 
+    // the GPU finishes building a shape on its first draw, so give each one a tiny
+    // off-object draw ahead of time instead of a stutter when it first appears
+    function warm(){
+      const g = programs.find((p,i)=>p && !p.warm && !p.bad && ready(i)); if (!g) return;
+      g.warm = true;
+      gl.enable(gl.SCISSOR_TEST); gl.scissor(0,0,2,2); gl.useProgram(g.p);
+      gl.uniform2f(g.u.uRes,canvas.width,canvas.height); gl.uniform1f(g.u.uUnit,40); gl.uniform1f(g.u.uDist,9);
+      gl.drawArrays(gl.TRIANGLES,0,3);
+    }
     let moved = 0, beat = false;
     let running = false, last = 0, slow = 0, frames = 0, lost = false;
     function loop(now){
@@ -1333,6 +1342,7 @@ void main(){
       runFx();
       // at rest below the stage, half the frames are plenty
       if (!below) paint(now); else if (now - moved < 500 || (beat = !beat)) travelPaint(now);
+      if (frames % 12 === 0) warm();
       // lower the render resolution on devices that can't keep up
       if (++frames > 20){
         slow = slow*.94 + (dt>25?1:0)*.06;
