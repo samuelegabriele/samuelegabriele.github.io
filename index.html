@@ -1216,8 +1216,8 @@ void main(){
     navLinks.forEach(a => a.classList.toggle('active', current && a === current.a));
   }
   // the bar and the back-to-top pill take on whatever ground is behind them
-  const deeps = Array.from(document.querySelectorAll('.stage,.deep,.sweep-in,footer'));
-  const over = y => { let hit = null; for (const d of deeps){ const b = d.getBoundingClientRect(), end = d.className === 'sweep-in' ? b.top + b.height*.45 : b.bottom; if (b.top <= y && end > y) hit = d; } return hit; };
+  const deeps = Array.from(document.querySelectorAll('.stage,.deep,.sweep-in,.sweep-out,footer'));
+  const over = y => { let hit = null; for (const d of deeps){ const b = d.getBoundingClientRect(), end = d.className === 'sweep-in' ? b.top + b.height*.45 : b.bottom; const from = d.className === 'sweep-out' ? b.top + b.height*.55 : b.top; if (from <= y && end > y) hit = d; } return hit; };
   const leaves = Array.from(document.querySelectorAll('.leaf'));
   const onLeaf = y => leaves.some(l => { const b = l.getBoundingClientRect(); return b.top <= y && b.bottom > y; });
   function ground(){
