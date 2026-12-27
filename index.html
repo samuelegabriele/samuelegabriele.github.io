@@ -183,16 +183,6 @@
   header.top.night .wordmark b{color:var(--accent-soft)}
   header.top.night nav.site a.active{color:var(--accent-soft)}
 
-  /* =================== TICKER =================== */
-  .ticker{border-bottom:1px solid var(--line);overflow:hidden;background:var(--ink);color:var(--paper)}
-  .ticker-track{display:flex;width:max-content;animation:scrollx 34s linear infinite}
-  .ticker span{
-    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
-    text-transform:uppercase;padding:11px 0;white-space:nowrap;
-  }
-  .ticker .sep{color:var(--accent);padding:11px 18px}
-  @keyframes scrollx{to{transform:translateX(-50%)}}
-
   /* =================== SECTION SCAFFOLD =================== */
   section{padding:72px 0;border-bottom:1px solid var(--line)}
   .label{display:flex;align-items:baseline;gap:14px;margin-bottom:38px}
@@ -224,18 +214,6 @@
     font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
     text-transform:uppercase;color:var(--accent);margin-bottom:18px;
   }
-  .factfile{border-left:2px solid var(--accent);padding-left:22px;font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:2.05}
-  .factfile div{opacity:0;transform:translateX(-8px);transition:opacity .5s ease,transform .5s ease}
-  .factfile.in div{opacity:1;transform:none}
-  .factfile.in div:nth-child(1){transition-delay:.05s}
-  .factfile.in div:nth-child(2){transition-delay:.15s}
-  .factfile.in div:nth-child(3){transition-delay:.25s}
-  .factfile.in div:nth-child(4){transition-delay:.35s}
-  .factfile.in div:nth-child(5){transition-delay:.45s}
-  .factfile.in div:nth-child(6){transition-delay:.55s}
-  .factfile.in div:nth-child(7){transition-delay:.65s}
-  .factfile span{color:var(--muted)}
-
   /* =================== JOURNEY LINE =================== */
   .journey{margin-top:60px;display:flex;align-items:flex-start}
   .jstop{flex:1;position:relative;padding:22px 14px 0 0}
@@ -275,93 +253,6 @@
     letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
   }
 
-  /* =================== DOSSIER CHAPTERS =================== */
-  .dossier{padding-bottom:0;border-bottom:none}
-  .chapter{
-    border-top:1px solid var(--line);padding:64px 0;
-    transition:background .6s ease;
-  }
-  .chapter.flash{background:color-mix(in srgb, var(--accent) 7%, var(--paper))}
-  .chapter .inner{
-    display:grid;grid-template-columns:140px 1fr;gap:36px;align-items:start;
-  }
-  .chapter.flip .inner{grid-template-columns:1fr 140px}
-  .chapter.flip .numeral{order:2;text-align:right}
-  .chapter.flip .body{order:1}
-  @media (max-width:720px){
-    .chapter .inner,.chapter.flip .inner{grid-template-columns:1fr;gap:12px}
-    .chapter.flip .numeral{order:0;text-align:left}
-    .chapter.flip .body{order:1}
-  }
-  .numeral{
-    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
-    font-size:clamp(60px,8vw,96px);line-height:.9;color:transparent;
-    -webkit-text-stroke:1.5px var(--accent-soft);opacity:.85;user-select:none;
-    position:sticky;top:110px;
-  }
-  .chapter h3{
-    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
-    font-size:clamp(26px,3.6vw,38px);letter-spacing:-.015em;line-height:1.12;text-transform:uppercase;
-  }
-  .chapter .h3b{
-    font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
-    font-size:clamp(17px,2.3vw,23px);line-height:1.25;text-transform:uppercase;
-    letter-spacing:.005em;margin-top:8px;
-  }
-  .chapter .h3b em{font-style:normal;color:var(--accent)}
-  .chapter .sub{
-    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--accent);margin-top:10px;
-  }
-  .chapter p{margin-top:16px;max-width:62ch;font-size:18.5px}
-  .translate{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
-  .translate div{
-    font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.5;
-    border:1px dashed var(--line);padding:10px 12px;border-radius:4px;
-    background:color-mix(in srgb, var(--panel) 55%, transparent);
-  }
-  .translate b{color:var(--accent);font-weight:500}
-  .golink{
-    display:inline-block;margin-top:20px;font-family:"IBM Plex Mono",monospace;
-    font-size:12px;letter-spacing:.12em;text-transform:uppercase;
-  }
-  .golink .arr{color:var(--accent-soft)}
-
-  /* dark full-bleed chapter (II) */
-  .chapter.dark{
-    background:var(--ink);color:var(--paper);border-top:none;
-  }
-  .chapter.dark.flash{background:color-mix(in srgb, var(--accent) 16%, var(--ink))}
-  .chapter.dark .numeral{-webkit-text-stroke:1.5px var(--accent)}
-  .chapter.dark .sub{color:var(--accent-soft)}
-  .chapter.dark p{color:rgba(250,249,245,.88)}
-  .chapter.dark .golink{color:var(--accent-soft)}
-  .chapter.dark em{color:var(--accent-soft)}
-
-  /* =================== PULL QUOTE + STATS BAND =================== */
-  .band{background:var(--ink);color:var(--paper);border-bottom:none;padding:84px 0}
-  .band .quote{
-    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;
-    font-size:clamp(26px,4.6vw,48px);line-height:1.12;letter-spacing:-.015em;max-width:22ch;
-  }
-  .band .quote em{font-style:normal;color:var(--accent)}
-  .stats{
-    margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;
-    border-top:1px solid var(--line-dark);padding-top:40px;
-  }
-  @media (max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat .num{
-    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
-    font-size:clamp(40px,5.5vw,64px);line-height:1;color:var(--accent);
-  }
-  .stat .num.word{
-    font-size:clamp(24px,3.2vw,36px);line-height:1.15;text-transform:uppercase;letter-spacing:.01em;
-  }
-  .stat .what{
-    margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:12px;
-    letter-spacing:.12em;text-transform:uppercase;color:rgba(250,249,245,.7);
-  }
-
   /* =================== THE RECORD (accordion) =================== */
   .record details{border-bottom:1px solid var(--line)}
   .record details:first-of-type{border-top:1px solid var(--line)}
@@ -399,21 +290,6 @@
   .card h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:20px;line-height:1.3}
   .card p{font-size:16px;line-height:1.55}
   .card .meta{margin-top:auto;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
-
-  /* =================== BEYOND THE FILE =================== */
-  .beyond-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  @media (max-width:880px){.beyond-grid{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:540px){.beyond-grid{grid-template-columns:1fr}}
-  .tile{
-    border:1px solid var(--line);border-radius:6px;padding:24px 22px;
-    background:color-mix(in srgb, var(--panel) 60%, transparent);
-  }
-  .tile .glyph{font-size:24px;line-height:1}
-  .tile h3{
-    margin-top:14px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:18px;
-  }
-  .tile .it-name{font-style:italic;color:var(--muted);font-size:14.5px}
-  .tile p{margin-top:10px;font-size:15.5px;line-height:1.55}
 
   /* =================== ROAD TO MARATHON =================== */
   .rtm-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:start}
@@ -478,18 +354,97 @@
   .reveal.in{opacity:1;transform:none}
   .cards .reveal:nth-child(2){transition-delay:.12s}
   .cards .reveal:nth-child(3){transition-delay:.24s}
-  .beyond-grid .reveal:nth-child(2){transition-delay:.1s}
-  .beyond-grid .reveal:nth-child(3){transition-delay:.2s}
-  .beyond-grid .reveal:nth-child(4){transition-delay:.3s}
+
+
+  /* =================== GROUNDS: the stage's palette, carried down the page ===================
+     .deep flips the colour tokens for everything inside it. Each ground adds its own
+     light. .leaf is paper; .sweep-* are the same ink-to-paper sweeps as the stage. */
+  :root{--gold:linear-gradient(168deg,#FFE9BF 0%,#E9B873 30%,#A8713C 52%,#F0C98E 74%,#B57A41 100%)}
+  .deep{
+    --paper:#1F1E1B;--ink:#FAF9F5;--panel:#2B2723;--muted:#B9AC9E;
+    --accent:#EDAE7B;--accent-soft:#EDAE7B;--line:rgba(250,236,218,.17);--line-dark:rgba(250,236,218,.17);
+    color:var(--ink);background-color:#1F1E1B;position:relative;
+  }
+  section.deep,section.leaf{border:none}
+  .g-ink{background-image:linear-gradient(#1F1E1B,rgba(31,30,27,0) 180px),linear-gradient(0deg,#1F1E1B,rgba(31,30,27,0) 220px),radial-gradient(70% 620px at 84% 30%,rgba(122,52,30,.62),transparent 72%)}
+  .g-ember{background-color:#4A1E11;background-image:
+    linear-gradient(#1F1E1B,rgba(31,30,27,0) 260px),linear-gradient(0deg,#4A1E11,rgba(74,30,17,0) 240px),radial-gradient(64% 90% at 14% 62%,rgba(150,62,36,.75),transparent 74%)}
+  .g-wine{background-color:#682816;background-image:
+    linear-gradient(#4A1E11,rgba(74,30,17,0) 260px),linear-gradient(0deg,#682816,rgba(104,40,22,0) 240px),radial-gradient(60% 90% at 86% 50%,rgba(176,74,44,.75),transparent 74%)}
+  .leaf{
+    --paper:#FAF9F5;--ink:#1F1E1B;--panel:#F0EEE6;--muted:#6E6E69;--accent:#A84B2B;--accent-soft:#D4A27F;
+    --line:rgba(31,30,27,.14);color:var(--ink);background-color:#FAF9F5;position:relative;
+  }
+  .sweep-in,.sweep-out{height:clamp(110px,17vw,240px);pointer-events:none}
+  .sweep-in{background:linear-gradient(var(--from,#1F1E1B),transparent 34%),linear-gradient(0deg,#FAF9F5,rgba(250,249,245,0) 34%),linear-gradient(176deg,var(--from,#1F1E1B) 12%,#9A4327 44%,#D98A5E 62%,#F3DCC8 78%,#FAF9F5 90%)}
+  .sweep-out{background:linear-gradient(#FAF9F5,rgba(250,249,245,0) 34%),linear-gradient(0deg,#1F1E1B,rgba(31,30,27,0) 34%),linear-gradient(176deg,#FAF9F5 10%,#F3DCC8 22%,#D98A5E 38%,#9A4327 56%,#1F1E1B 88%)}
+
+  .story .tongues{font-style:italic;color:var(--accent)}
+
+  /* gold is for the few things that carry weight */
+  .contact .big a,.story .kicker + p::first-letter{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .contact .big a::after{background:var(--gold)}
+  section{padding:88px 0}
+  .deep .label::after{background:linear-gradient(90deg,#E9B873,rgba(233,184,115,.12))}
+  .story-grid{gap:80px}
+  .journey{margin-top:6px;flex-direction:column;align-items:stretch}
+  .jstop{flex:none;padding:0 0 30px 32px}
+  .jstop .pt{top:5px;background:var(--gold);border:none}
+  .jstop:not(:last-child)::after{top:22px;bottom:0;left:5px;right:auto;border-top:none;border-left:1.5px solid rgba(233,184,115,.38)}
+  .jstop:last-child{padding-bottom:0}
+  .jname{font-size:17px}
+  .jstop.dest .pt{background:#D4623B;box-shadow:0 0 0 4px rgba(212,98,59,.25),0 0 26px 4px rgba(212,98,59,.6)}
+  .big-line{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(30px,4.3vw,54px);line-height:1.02;letter-spacing:-.022em;text-wrap:balance}
+  #writing .big-line{max-width:19ch;margin-bottom:48px}
+  .tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .tr-grid p{margin-top:22px;font-size:19px;max-width:44ch}
+  .pairs > div{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .pairs > div:first-child{padding-top:4px}
+  .pairs dt{color:var(--accent);font-style:italic;font-size:18px}
+  .pairs dd{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:17px;line-height:1.3}
+  .record.deep .role{font-size:clamp(20px,2.1vw,25px)}
+  .record.deep summary{padding:26px 4px}
+  .record.deep details[open] summary .role{color:#F3CF9C}
+  /* the three pieces of writing read as bound covers */
+  .leaf .card{
+    color:#FAF9F5;border:none;border-radius:3px 10px 10px 3px;min-height:300px;padding:34px 30px 30px 40px;position:relative;
+    background:radial-gradient(120% 80% at 90% 0%,rgba(196,88,52,.6),transparent 70%),#4A1E11;
+    box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 30px 50px -28px rgba(74,30,17,.75);
+  }
+  .leaf .card:nth-child(2){background:radial-gradient(120% 80% at 90% 0%,rgba(120,76,48,.55),transparent 70%),#1F1E1B}
+  .leaf .card:nth-child(3){background:radial-gradient(120% 80% at 90% 0%,rgba(214,112,70,.6),transparent 70%),#7A2F1A}
+  .leaf .card::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:var(--gold);opacity:.85}
+  .leaf .card .kind{color:#F0BE8C}
+  .leaf .card h3{font-weight:800;font-size:clamp(24px,2.3vw,30px);line-height:1.1;letter-spacing:-.015em}
+  .leaf .card p{color:rgba(250,249,245,.88);font-size:16.5px}
+  .leaf .card .meta{color:#F0BE8C}
+  .racecard{background:linear-gradient(#26211D,#26211D) padding-box,var(--gold) border-box;border:1.5px solid transparent;border-radius:10px;color:#FAF9F5;box-shadow:0 40px 60px -36px rgba(0,0,0,.8)}
+  .racecard dt{color:#CDBFB0}
+  .contact .big{font-size:clamp(38px,7.4vw,96px);line-height:.98;letter-spacing:-.012em;max-width:14ch}
+  .contact .big a{padding-bottom:.06em}
+  .contact.deep{padding-bottom:50px}
+  .epigraph.deep{background-image:linear-gradient(#682816,rgba(31,30,27,0) 300px);padding:110px 0 64px}
+  footer{background:#1F1E1B;border-top:1px solid rgba(250,236,218,.14)}
+  footer .wrap{color:#B9AC9E}
+  footer a{color:#EDAE7B}
+  body.on-deep #rtb{background:rgba(31,30,27,.8);color:#FAF9F5;border-color:rgba(250,236,218,.28)}
+  @media (max-width:720px){
+    section{padding:68px 0}
+    .tr-grid,.story-grid{grid-template-columns:1fr;gap:38px}
+    .record.deep summary{padding:18px 4px;row-gap:4px}
+    #writing .big-line{margin-bottom:34px}
+    .jstop{padding-bottom:20px}
+    .leaf .card{min-height:0}
+    .label{flex-wrap:wrap;row-gap:2px}
+  }
 
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none!important;transition:none!important}
-    .reveal,.factfile div{opacity:1!important;transform:none!important}
+    .reveal{opacity:1!important;transform:none!important}
     .label::after{transform:translateY(-4px) scaleX(1)}
     .rotator span{position:relative;opacity:1;transform:none}
     .rotator span:not(:first-child){display:none}
-    .numeral{position:static}
   }
 </style>
 </head>
@@ -501,10 +456,8 @@
     <nav class="site" aria-label="Site">
       <a href="#strengths">Strengths</a>
       <a href="#story">Story</a>
-      <a href="#dossier">Dossier</a>
       <a href="#record">Record</a>
       <a href="#writing">Writing</a>
-      <a href="#beyond">Beyond</a>
       <a href="#rtm">Marathon</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -528,25 +481,25 @@
         <div class="pair"><span class="en">Operations</span><span class="it">Le operazioni</span></div>
         <h2>I keep operations on course</h2>
         <p class="say">As an Army officer I plan it, brief it, run it and write up what we learned. During the 2025 Los Angeles wildfires that meant coordinating with law enforcement, emergency services and federal partners while conditions kept moving.</p>
-        <a class="more" href="#d-army">Read the Army chapter</a>
+        <a class="more" href="#r-army">See my service record</a>
       </div></div>
       <div class="scene right" data-scene="2"><div class="in">
         <div class="pair"><span class="en">Law and policy</span><span class="it">Diritto e politiche</span></div>
         <h2>I weigh the evidence first</h2>
         <p class="say">My USC Legal Studies degree is built on policy analysis, constitutional law and evidence, with coursework on the law and ethics of AI. As a legal intern I held that accuracy across a high volume of files, on deadline.</p>
-        <a class="more" href="#d-law">Read the law chapter</a>
+        <a class="more" href="#r-edu">See my education</a>
       </div></div>
       <div class="scene left day" data-scene="3"><div class="in">
         <div class="pair"><span class="en">Writing</span><span class="it">La scrittura</span></div>
         <h2>I write what&nbsp;people can act on</h2>
         <p class="say">A published poetry collection, a first-place Dante Alighieri prize and a thesis on international human rights law. The same care goes into an order, a briefing or a one-line email.</p>
-        <a class="more" href="#d-pen">Read the writing chapter</a>
+        <a class="more" href="#writing">See the writing</a>
       </div></div>
       <div class="scene right" data-scene="4"><div class="in">
         <div class="pair"><span class="en">Frontier AI</span><span class="it">L'intelligenza artificiale</span></div>
         <h2>I have worked inside an AI lab</h2>
         <p class="say">At Physical Intelligence, a San Francisco lab building foundation models for robots, I ran the hardware and generated the data the models learn from. Now I want to run the operations behind AI safety.</p>
-        <a class="more" href="#d-ops">Read the AI chapter</a>
+        <a class="more" href="#r-ai">See the role</a>
       </div></div>
       <nav class="rail" id="rail" aria-label="Strengths">
         <button type="button" data-go="1">Operations</button>
@@ -557,53 +510,17 @@
     </div>
   </div>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track" id="tickerTrack">
-      <span>Robot Operator · Physical Intelligence</span><span class="sep">★</span>
-<span>2LT · California Army National Guard</span><span class="sep">★</span>
-      <span>USC Legal Studies '26 · A.S. Business Admin, VFMC '24, Cum Laude</span><span class="sep">★</span>
-      <span>2025 LA Wildfire Response</span><span class="sep">★</span>
-      <span>Published Author — ISBN 978-1662944284</span><span class="sep">★</span>
-      <span>Dante Alighieri Prize, 1st Place</span><span class="sep">★</span>
-      <span>EN · IT · NAP · LA</span><span class="sep">★</span>
-      <span>Master Fitness Trainer</span><span class="sep">★</span>
-      <span>Cyber Security Certificate</span><span class="sep">★</span>
-    </div>
-  </div>
-
   <!-- =================== THE STORY =================== -->
-  <section id="story" class="story">
+  <section id="story" class="story deep g-ink">
     <div class="wrap">
       <div class="label"><span class="en">The Story</span><span class="it">La storia</span></div>
       <div class="story-grid">
         <div>
           <p class="kicker reveal">From Naples to Berkeley to the mission</p>
-          <p class="reveal">
-            I grew up between two languages and two ways of doing things — Neapolitan warmth and
-            American directness. Berkeley raised me; the pool deck gave me my first jobs; a gelato
-            counter on Shattuck Avenue made me an ambassador for the country I came from. Then
-            military college taught me something neither had: that chaos yields to planning, and
-            that the person holding the timeline holds the mission together.
-          </p>
-          <p class="reveal">
-            I commissioned as an Army officer at nineteen and studied law and public policy at
-            USC by day. Somewhere between briefing wildfire response operations and writing a
-            thesis on international human rights law, the two threads braided into one conviction:
-            the most important technology of our time deserves the most disciplined operations
-            behind it. That's the work I want — and the story below is my case for why I'm built
-            for it.
-          </p>
+          <p class="reveal">I grew up between two languages, with Neapolitan warmth and American directness. Berkeley raised me, a gelato counter on Shattuck Avenue made me an ambassador for the country I came from, and military college taught me that whoever holds the timeline holds the mission together.</p>
+          <p class="reveal">I commissioned as an Army officer at nineteen and studied law and policy at USC. Between wildfire briefings and a human rights thesis, I reached one conviction: the most important technology of our time deserves the most disciplined operations behind it.</p>
+          <p class="tongues reveal">I speak English and Italian natively, Neapolitan from the kitchen table, and enough Latin to read the originals.</p>
         </div>
-        <div class="factfile" aria-label="Quick facts">
-          <div><span>BASE</span> — Berkeley, California</div>
-          <div><span>COMMISSION</span> — 2LT, May 2024</div>
-          <div><span>B.S.</span> — Legal Studies, USC '26</div>
-          <div><span>A.S.</span> — Business Admin, VFMC '24 · cum laude</div>
-          <div><span>FOCUS</span> — Public policy &amp; law</div>
-          <div><span>LANGUAGES</span> — EN · IT · NAP · LA</div>
-          <div><span>ISBN</span> — 978-1662944284</div>
-        </div>
-      </div>
       <div class="journey reveal" aria-label="The route so far">
         <div class="jstop"><span class="pt"></span><div class="jname">Napoli</div><div class="jwhat">The roots</div></div>
         <div class="jstop"><span class="pt"></span><div class="jname">Berkeley</div><div class="jwhat">Raised &amp; based</div></div>
@@ -611,137 +528,37 @@
         <div class="jstop"><span class="pt"></span><div class="jname">Los Angeles</div><div class="jwhat">USC &amp; the Guard</div></div>
         <div class="jstop dest"><span class="pt"></span><div class="jname">The Mission</div><div class="jwhat">AI safety operations</div></div>
       </div>
-    </div>
-  </section>
-
-  <!-- =================== DOSSIER CHAPTERS =================== -->
-  <section id="dossier" class="dossier">
-    <div class="wrap">
-      <div class="label"><span class="en">The Dossier</span><span class="it">Il fascicolo</span></div>
-    </div>
-
-    <div class="chapter" id="d-ops">
-      <div class="wrap">
-        <div class="inner">
-          <div class="numeral">I</div>
-          <div class="body">
-            <h3>AI Safety &amp; Program Operations</h3>
-            <div class="sub">The mission · Why I'm here</div>
-            <p>
-              My target is operations and program coordination at mission-driven AI safety
-              organizations — the connective tissue that lets researchers do their best work.
-              The case I make is simple: the Army already trained me to run programs. The
-              translation is nearly one-to-one:
-            </p>
-            <div class="translate">
-              <div><b>Mission analysis</b> → defining the end state</div>
-              <div><b>Synchronization matrix</b> → run-of-show</div>
-              <div><b>Logistics planning</b> → AV, catering &amp; setup</div>
-              <div><b>Site reconnaissance</b> → venue walkthrough</div>
-              <div><b>After-action review</b> → post-event debrief</div>
-              <div><b>Orders &amp; briefings</b> → docs people act on</div>
-            </div>
-            <p>
-In 2026 I made that case from inside the field: at Physical Intelligence,
-a San Francisco lab building foundation models for robots, I operated the hardware
-and generated the training data the research ran on.
-</p>
-<a class="golink" href="#record">See the full record <span class="arr">↓</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="chapter dark flip" id="d-army">
-      <div class="wrap">
-        <div class="inner">
-          <div class="numeral">II</div>
-          <div class="body">
-            <h3>Second Lieutenant, CA Army National Guard</h3>
-            <div class="sub">Commissioned May 2024 · The proving ground</div>
-            <p>
-              As a platoon-level officer I plan and execute operations end to end: objectives,
-              risk assessment, timelines, briefings, written orders, after-action reports — under
-              compressed deadlines, with full accountability. During the <em>2025 Los Angeles
-              wildfires</em> and federal civil-support activations, I coordinated alongside law
-              enforcement, emergency services, and federal partners in fast-moving,
-              high-visibility conditions.
-            </p>
-            <p>
-              I also serve as the unit's Master Fitness Trainer — a training program I designed,
-              scheduled, and ran <em>from scratch</em> for a large group of soldiers, with
-              curriculum design, feedback loops, and continuous refinement.
-            </p>
-            <a class="golink" href="#record">Full service record <span class="arr">↓</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="chapter" id="d-law">
-      <div class="wrap">
-        <div class="inner">
-          <div class="numeral">III</div>
-          <div class="body">
-            <h3>B.S. Legal Studies, USC '26</h3>
-            <div class="h3b">A.S. Business Administration, VFMC '24 · <em>Cum Laude</em></div>
-            <div class="sub">Public policy &amp; law · The analytical engine</div>
-            <p>
-              My degree centers on public policy and the law — Policy Analysis, Constitutional
-              Law, Evidence, and Legal Writing &amp; Research — with coursework that reached into
-              the law, policy, and ethics of big data and AI: algorithmic decision-making,
-              predictive analytics, privacy, and discrimination. It builds on an A.S. in Business
-              Administration from Valley Forge Military College, completed cum laude in 2024.
-              As a legal intern at Forward Self Help Inc., I put that training to work
-              under real deadlines, with accuracy held across a high volume of files.
-            </p>
-            <a class="golink" href="#record">Education &amp; honors <span class="arr">↓</span></a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="chapter flip" id="d-pen">
-      <div class="wrap">
-        <div class="inner">
-          <div class="numeral">IV</div>
-          <div class="body">
-            <h3>Published Author</h3>
-            <div class="sub">Rapid Heart Movement · The craft of words</div>
-            <p>
-              I independently published <em>Rapid Heart Movement</em> (ISBN 978-1662944284), a
-              poetry collection, owning the entire cycle from structure through line editing to
-              final manuscript. I took first place in the Dante Alighieri Poetry Contest for the
-              Western U.S., and my USC capstone thesis is a long-form work of international human
-              rights research with a full citation apparatus. Writing isn't a hobby beside my
-              work — it's the same discipline: precision, structure, and respect for the reader.
-            </p>
-            <a class="golink" href="#writing">Research &amp; writing <span class="arr">↓</span></a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- =================== QUOTE + PROOF BAND =================== -->
-  <section class="band">
+  <!-- =================== THE TRANSLATION =================== -->
+  <section id="translation" class="translation deep g-ember">
     <div class="wrap">
-      <p class="quote reveal">In my world, imprecise writing has <em>real-world consequences.</em></p>
-      <div class="stats">
-        <div class="stat reveal"><div class="num word">Orders</div><div class="what">Written for soldiers who execute them</div></div>
-        <div class="stat reveal"><div class="num word">Briefings</div><div class="what">2025 LA wildfire response</div></div>
-        <div class="stat reveal"><div class="num word">Case files</div><div class="what">Accuracy held under deadline</div></div>
-        <div class="stat reveal"><div class="num word">A book</div><div class="what">Poetry — final &amp; in print</div></div>
+      <div class="label"><span class="en">The Translation</span><span class="it">La traduzione</span></div>
+      <div class="tr-grid">
+        <div class="reveal">
+          <h2 class="big-line">The Army already trained me to run programs</h2>
+          <p>I want to do operations and program coordination at a mission-driven AI safety organization, so researchers can do their best work. The skills carry over almost one to one.</p>
+        </div>
+        <dl class="pairs reveal">
+          <div><dt>Mission analysis</dt><dd>Defining the end state</dd></div>
+          <div><dt>Synchronization matrix</dt><dd>Run-of-show</dd></div>
+          <div><dt>Logistics planning</dt><dd>AV, catering and setup</dd></div>
+          <div><dt>Site reconnaissance</dt><dd>Venue walkthrough</dd></div>
+          <div><dt>Orders and briefings</dt><dd>Docs people act on</dd></div>
+          <div><dt>After-action review</dt><dd>Post-event debrief</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
   <!-- =================== THE RECORD =================== -->
-  <section id="record" class="record">
+  <section id="record" class="record deep g-wine">
     <div class="wrap">
       <div class="label"><span class="en">The Record</span><span class="it">Il percorso</span></div>
 
-      <details>
+      <details id="r-ai">
 <summary>
 <span class="when">JUL — OCT 2026</span>
 <span class="role">Robot Operator <i>· Physical Intelligence</i></span>
@@ -754,7 +571,7 @@ and data quality consistent across high-volume collection. Worked daily alongsid
 and engineering teams, where operational discipline met frontier AI.</p></div>
 </details>
 
-<details>
+<details id="r-army">
         <summary>
           <span class="when">MAY 2024 — PRESENT</span>
           <span class="role">Second Lieutenant <i>· California Army National Guard</i></span>
@@ -764,7 +581,8 @@ and engineering teams, where operational discipline met frontier AI.</p></div>
         risk assessment, timelines, briefings, written orders, and after-action reports under
         compressed deadlines. Coordinated multi-agency response during the 2025 Los Angeles
         wildfires and federal civil-support activations. Serve as the unit's Master Fitness
-        Trainer, running a training program built from scratch.</p></div>
+        Trainer, with a program I designed, scheduled and ran from scratch, from curriculum to
+        feedback and refinement.</p></div>
       </details>
 
       <details>
@@ -781,39 +599,14 @@ and engineering teams, where operational discipline met frontier AI.</p></div>
 
       <details>
         <summary>
-          <span class="when">2020 — 2025</span>
-          <span class="role">Lifeguard / Fitness Staff <i>· UC Berkeley Recreation</i></span>
+          <span class="when">2019 — 2025</span>
+          <span class="role">Lifeguard, Instructor, Sales Associate <i>· Berkeley</i></span>
           <span class="plus">+</span>
         </summary>
-        <div class="detail"><p>Held safety responsibility for high-traffic aquatic and fitness
-        facilities: opened and closed venues, managed deck setup and breakdown, monitored
-        compliance, and kept administrative records — years of hands-on facilities and
-        operations work where attention can never lapse.</p></div>
+        <div class="detail"><p>At UC Berkeley Recreation I held safety responsibility for busy pools and gyms, opening and closing venues, managing setup and keeping records. At Blue Camp I taught swimming at Red Cross levels 1 to 7, built a water polo class for ages 7 to 13, and worked closely with children with special needs. At Caravaggio Gelato Lab I made and served gelato the Neapolitan way: fast, warm and exact.</p></div>
       </details>
 
-      <details>
-        <summary>
-          <span class="when">2019 — 2021</span>
-          <span class="role">Swim &amp; Water Polo Instructor <i>· UC Berkeley, Blue Camp</i></span>
-          <span class="plus">+</span>
-        </summary>
-        <div class="detail"><p>Taught Red Cross levels 1–7, created and managed a water polo
-        class for ages 7–13, wrote pupil evaluations, and worked extensively with children with
-        special needs — patient, structured teaching where trust is everything.</p></div>
-      </details>
-
-      <details>
-        <summary>
-          <span class="when">2020 — 2022</span>
-          <span class="role">Sales Associate <i>· Caravaggio Gelato Lab, Berkeley</i></span>
-          <span class="plus">+</span>
-        </summary>
-        <div class="detail"><p>Served as the lab's Italian ambassador — made and served gelato,
-        ran the register, and kept the shop stocked and spotless. Customer service the Neapolitan
-        way: fast, warm, and exact.</p></div>
-      </details>
-
-      <details>
+      <details id="r-edu">
         <summary>
           <span class="when">EDUCATION</span>
           <span class="role">USC &amp; Valley Forge Military College <i>· Degrees &amp; honors</i></span>
@@ -821,7 +614,8 @@ and engineering teams, where operational discipline met frontier AI.</p></div>
         </summary>
         <div class="detail"><p>B.S. in Legal Studies, University of Southern California (2026) —
         a public policy–centered program: Policy Analysis, Constitutional Law, Evidence, and
-        Legal Writing, with coursework in the Law, Policy &amp; Ethics of Big Data and AI.
+        Legal Writing, with coursework in the Law, Policy &amp; Ethics of Big Data and AI covering
+        algorithmic decision-making, predictive analytics, privacy and discrimination.
         A.S. in Business Administration, Valley Forge Military College (2024), <em>Cum
         Laude</em> — RECONDO Award (2023), Ranger Challenge 1st among U.S. Junior Colleges
         (2022 &amp; 2023), 2+2 National Army ROTC Scholarship, Civilian Sponsored Scholarship.
@@ -832,83 +626,45 @@ and engineering teams, where operational discipline met frontier AI.</p></div>
     </div>
   </section>
 
+  <div class="sweep-in" style="--from:#682816" aria-hidden="true"></div>
   <!-- =================== WRITING =================== -->
-  <section id="writing">
+  <section id="writing" class="leaf">
     <div class="wrap">
       <div class="label"><span class="en">Research &amp; Writing</span><span class="it">Ricerca e scrittura</span></div>
+      <p class="big-line reveal">In my world, imprecise writing has <span style="white-space:nowrap">real-world</span> consequences.</p>
       <div class="cards">
         <div class="card reveal">
           <div class="kind">Poetry Collection</div>
           <h3>Rapid Heart Movement</h3>
-          <p>An independently published poetry collection. I owned the full cycle — structure,
-          line editing, and final manuscript preparation through publication.</p>
+          <p>My published poetry collection. I owned the full cycle, from structure and line editing to the final manuscript.</p>
           <div class="meta">ISBN 978-1662944284</div>
         </div>
         <div class="card reveal">
           <div class="kind">Capstone Thesis · USC</div>
           <h3>International Human Rights Law and Its Failures</h3>
-          <p>Long-form research on the application and enforcement of the UN Charter, Genocide
-          Convention, and Geneva Conventions, integrating primary legal sources, UN reports, and
-          scholarly commentary with a full citation apparatus.</p>
+          <p>How the UN Charter, Genocide Convention and Geneva Conventions are applied and enforced, from primary legal sources and UN reports.</p>
           <div class="meta">2026</div>
         </div>
         <div class="card reveal">
           <div class="kind">Award</div>
           <h3>Dante Alighieri Poetry Contest</h3>
-          <p>First place, Western U.S. region — recognized for written expression and command of
-          language across English and Italian.</p>
+          <p>First place in the Western U.S. for written expression across English and Italian.</p>
           <div class="meta">First Place · 2022</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- =================== BEYOND THE FILE =================== -->
-  <section id="beyond">
-    <div class="wrap">
-      <div class="label"><span class="en">Beyond the File</span><span class="it">Oltre il fascicolo</span></div>
-      <div class="beyond-grid">
-        <div class="tile reveal">
-          <div class="glyph">🗣</div>
-          <h3>Four languages <span class="it-name">· quattro lingue</span></h3>
-          <p>English and Italian at native level, Neapolitan from the kitchen table, and Latin
-          advanced enough to read the originals.</p>
-        </div>
-        <div class="tile reveal">
-          <div class="glyph">🍨</div>
-          <h3>Gelato <span class="it-name">· il gelato</span></h3>
-          <p>Two years behind the counter at Caravaggio Gelato Lab — the most honest customer
-          feedback loop there is.</p>
-        </div>
-        <div class="tile reveal">
-          <div class="glyph">🌊</div>
-          <h3>Water <span class="it-name">· l'acqua</span></h3>
-          <p>Lifeguard, swim instructor, water polo player and coach. Years of watching, teaching,
-          and staying calm when it counts.</p>
-        </div>
-        <div class="tile reveal">
-          <div class="glyph">✒️</div>
-          <h3>Poetry <span class="it-name">· la poesia</span></h3>
-          <p>The book I published, <em>Rapid Heart Movement</em>, is a poetry collection — the
-          discipline of saying exactly what you mean in as few words as possible.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  <div class="sweep-out" aria-hidden="true"></div>
   <!-- =================== ROAD TO MARATHON =================== -->
-  <section id="rtm" class="rtm">
+  <section id="rtm" class="rtm deep g-ember">
     <div class="wrap">
       <div class="label"><span class="en">Road to Marathon</span><span class="it">La strada verso la maratona</span></div>
       <div class="rtm-grid">
         <div class="copy reveal">
           <div class="kicker">Miles &amp; Meter · @samuele_moves</div>
           <h3>Running for the ones who are struggling.</h3>
-          <p>Miles &amp; Meter is my Instagram page for mental health awareness, built around the
-          thing I know best: training. Its first series, RTM, is a daily episode on the road to the
-          Oakland Marathon, meant to be a safe and honest space for anyone going through it.</p>
-          <p>75% of what the page earns goes to the American Foundation for Suicide Prevention, and
-          I am raising money for AFSP alongside the training through a personal fundraiser.</p>
+          <p>Miles &amp; Meter is my Instagram page for mental health awareness. Its first series, RTM, is a daily episode on the road to the Oakland Marathon. 75% of what the page earns goes to the American Foundation for Suicide Prevention, and I am raising money for AFSP alongside the training.</p>
           <div class="links">
             <a href="https://www.instagram.com/samuele_moves/" target="_blank" rel="noopener noreferrer">Follow @samuele_moves ↗</a>
             <a href="https://supporting.afsp.org/campaigns/RTM" target="_blank" rel="noopener noreferrer">Support the fundraiser ↗</a>
@@ -919,7 +675,6 @@ and engineering teams, where operational discipline met frontier AI.</p></div>
           <dl>
             <div class="row"><dt>Race</dt><dd>Oakland Marathon</dd></div>
             <div class="row"><dt>Race day</dt><dd>March 21, 2027</dd></div>
-            <div class="row"><dt>Distance</dt><dd>26.2 miles</dd></div>
             <div class="row"><dt>Benefiting</dt><dd><a href="https://afsp.org" target="_blank" rel="noopener noreferrer">AFSP ↗</a></dd></div>
             <div class="row"><dt>First goal</dt><dd>$1,000</dd></div>
           </dl>
@@ -928,10 +683,10 @@ and engineering teams, where operational discipline met frontier AI.</p></div>
     </div>
   </section>
 
-  <section id="contact" class="contact">
+  <section id="contact" class="contact deep g-wine">
     <div class="wrap">
       <div class="label"><span class="en">Contact</span><span class="it">Contatti</span></div>
-      <p class="big reveal">Building something in AI safety? <a href="mailto:samuelegabriele88@gmail.com">Let's talk.</a></p>
+      <p class="big reveal">Building something in AI&nbsp;safety? <a href="mailto:samuelegabriele88@gmail.com">Let's talk.</a></p>
       <div class="small reveal">
         <span><a href="mailto:samuelegabriele88@gmail.com">samuelegabriele88@gmail.com</a></span>
         <span><a href="https://www.linkedin.com/in/samuele-gabriele-376b132b9/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span>
@@ -942,7 +697,7 @@ and engineering teams, where operational discipline met frontier AI.</p></div>
     </div>
   </section>
 
-  <section class="epigraph" aria-label="Epigraph">
+  <section class="epigraph deep g-ink" aria-label="Epigraph">
     <div class="wrap">
       <p class="ep-quote reveal"><span class="q">«</span>This school will really make me: a better son, a better person, a better athlete, a better adult.<span class="q">»</span></p>
       <p class="ep-src reveal">— "Dear Mom" · written from Valley Forge, week one · Rapid Heart Movement</p>
@@ -979,8 +734,8 @@ and engineering teams, where operational discipline met frontier AI.</p></div>
     if (!gl) return;
 
     const HEAD = `precision highp float;
-uniform vec2 uRes; uniform vec2 uOff; uniform float uUnit,uDist,uT,uTime,uNeedle,uTilt,uGrip,uDay;
-uniform mat3 uRot; uniform vec3 uBg;
+uniform vec2 uRes; uniform vec2 uOff; uniform float uUnit,uDist,uT,uTime,uTilt,uGrip,uDay;
+uniform mat3 uRot,uG1,uG2,uG3; uniform vec3 uBg;
 #define PI 3.14159265
 float sat(float x){return clamp(x,0.,1.);}
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -990,37 +745,30 @@ float seg(vec3 p,vec3 a,vec3 b){vec3 q=p-a,c=b-a;return length(q-c*sat(dot(q,c)/
 float seg2(vec2 p,vec2 a,vec2 b){vec2 q=p-a,c=b-a;return length(q-c*sat(dot(q,c)/dot(c,c)));}
 float box(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
 float ext(float d,float z,float h,float r){vec2 w=vec2(d,abs(z)-h)+r;return min(max(w.x,w.y),0.)+length(max(w,0.))-r;}
-const vec3 BRASS=vec3(.98,.60,.29), GRAPH=vec3(.17,.165,.16), CORAL=vec3(.56,.13,.05), IVORY=vec3(.84,.77,.64), INK=vec3(.012,.011,.010);
+const vec3 BRASS=vec3(.98,.60,.29), GRAPH=vec3(.17,.165,.16), CORAL=vec3(.56,.13,.05), INK=vec3(.012,.011,.010);
 `;
     // each shape: distance, and material (rgb, metalness)
     const SHAPES = {
-      compass: `
-float needleD(vec3 p){vec2 q=abs(rot(uNeedle)*p.xy);float d=(q.x*.62+q.y*.095-.0589)/.6272;return ext(d,p.z-.125,.018,.008);}
-float F(vec3 p){p.y+=.13;float r=length(p.xy);
- float a=atan(p.y,p.x);
- float c=cyl(r,p.z,.045,1.,.15);
- c+=.011*smoothstep(.93,.99,r)*smoothstep(.13,.09,abs(p.z))*cos(a*72.);
- c=max(c,-cyl(r,p.z-.2,.02,.83,.16));
- c=min(c,length(vec2(r-.875,p.z-.145))-.022);
- float d=min(c,needleD(p));
- d=min(d,length(vec3(p.xy,(p.z-.14)*1.3))-.062);
- d=min(d,cyl(length(p.xz),p.y-1.06,.025,.1,.1));
- vec3 q=p-vec3(0,1.31,0);d=min(d,length(vec2(length(q.xy)-.19,q.z))-.036);
- return d;}
-vec4 M(vec3 p){p.y+=.13;float r=length(p.xy);
- if(needleD(p)<.009&&r>.06){vec2 q=rot(uNeedle)*p.xy;return q.y>0.?vec4(CORAL,.25):vec4(INK,.3);}
- if(r<.826&&p.z>-.1&&p.z<.075){
-  float a=atan(p.y,p.x);vec3 c=IVORY;
-  float t=abs(fract(a/(2.*PI)*72.+.5)-.5)/72.*2.*PI*r;
-  float big=abs(fract(a/(2.*PI)*8.+.5)-.5)/8.*2.*PI*r;
-  c=mix(c,INK,smoothstep(.010,.004,t)*step(.70,r)*step(r,.77)*.8);
-  c=mix(c,INK,smoothstep(.018,.010,big)*step(.62,r)*step(r,.77));
-  c=mix(c,INK,smoothstep(.008,.002,abs(r-.795))*.8);
-  vec2 s=abs(p.xy);float st=min(s.x,s.y)*.5+max(s.x,s.y)*.13-.066;
-  vec2 e=abs(rot(PI/4.)*p.xy);float st2=min(e.x,e.y)*.36+max(e.x,e.y)*.13-.045;
-  c=mix(c,vec3(.72,.56,.40),smoothstep(.003,-.003,st2));
-  c=mix(c,(p.x*p.y*(s.x-s.y)>0.)?vec3(.36,.25,.18):vec3(.62,.44,.30),smoothstep(.003,-.003,st));
-  return vec4(c,0.);}
+      gyro: `
+float band(vec3 p,float R,float w,float h){float r=length(p.xy);vec2 q=vec2(abs(r-R)-w,abs(p.z)-h)+.014;return length(max(q,0.))+min(max(q.x,q.y),0.)-.014;}
+float pinY(vec3 p,float a,float b){p.y=abs(p.y);return cyl(length(p.xz),p.y-.5*(a+b),.01,.036,.5*(b-a)+.012);}
+float pinX(vec3 p,float a,float b){return pinY(p.yxz,a,b);}
+float heart(vec3 p){return length(p)-.255;}
+float F(vec3 p){
+ float a=atan(p.y,p.x),r=length(p.xy);
+ float d=band(p,1.13,.062,.036);
+ float t=abs(fract(a*60./(2.*PI)+.5)-.5)/60.*2.*PI*r;
+ d+=.010*smoothstep(.016,.006,t)*smoothstep(.030,.022,abs(r-1.13))*step(.02,abs(p.z));
+ d=min(d,pinY(p,.98,1.10));
+ vec3 f=vec3(p.x,abs(p.y)-1.245,p.z);d=min(d,length(f)-.062);
+ vec3 q=uG1*p;d=min(d,band(q,.93,.026,.075));d=min(d,pinX(q,.79,.92));
+ q=uG2*p;d=min(d,band(q,.745,.050,.030));d=min(d,pinY(q,.59,.72));
+ q=uG3*p;d=min(d,band(q,.555,.022,.062));
+ d=min(d,cyl(length(q.yz),q.x,.006,.024,.545));
+ vec3 c=vec3(abs(q.x)-.27,q.yz);d=min(d,cyl(length(c.yz),c.x,.012,.085,.03));
+ return min(d,heart(p));}
+vec4 M(vec3 p){if(heart(p)<.010)return vec4(CORAL*1.05,.0);
+ vec3 q=uG1*p;if(band(q,.93,.026,.075)<.008)return vec4(GRAPH*.45,.4);
  return vec4(BRASS,1.);}`,
       scales: `
 float F(vec3 p){p.y+=.02;float rx=length(p.xz);
@@ -1163,10 +911,10 @@ void main(){
  gl_FragColor=vec4(col*al,al);}`;
     const ROT3 = `vec3 rot3(vec3 p){p.xz=rot(.6+uTime*.12)*p.xz;p.xy=rot(.5)*p.xy;return p;}\n`;
     const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
-    const order = ['compass','scales','nib','gripper'];
-    const ns = (src, k) => src.replace(/\b(F|M|needleD|wid|ball|body)\(/g, k + '_$1(');
+    const order = ['gyro','scales','nib','gripper'];
+    const ns = (src, k) => src.replace(/\b(F|M|band|pinY|pinX|heart|wid|ball|body)\(/g, k + '_$1(');
 
-    const U = ['uRes','uOff','uUnit','uDist','uT','uTime','uNeedle','uTilt','uGrip','uDay','uRot','uBg'];
+    const U = ['uRes','uOff','uUnit','uDist','uT','uTime','uTilt','uGrip','uDay','uRot','uG1','uG2','uG3','uBg'];
     const programs = [];
     function begin(i){
       const vs = gl.createShader(gl.VERTEX_SHADER), fs = gl.createShader(gl.FRAGMENT_SHADER);
@@ -1208,14 +956,14 @@ void main(){
 
     // pose per scene: x,y (screen units), distance, rotation x/y/z
     const WIDE = [
-      {x:.50,y:-.01,d:8.0,rx:-.34,ry:-.50,rz:-.10},
-      {x:.46,y:-.01,d:7.3,rx:-.62,ry:-.42,rz:.16},
+      {x:.55,y:0,d:8.7,rx:.22,ry:-.48,rz:-.30},
+      {x:.46,y:0,d:7.4,rx:-.20,ry:-.62,rz:.34},
       {x:-.46,y:0,d:8.3,rx:.16,ry:.42,rz:0},
       {x:.46,y:-.01,d:7.7,rx:.10,ry:-.55,rz:-.55},
       {x:-.46,y:0,d:8.2,rx:.12,ry:.48,rz:0}];
     // phones: y and distance are measured in size() from the space above the text
     const TALL = WIDE.map(p => ({...p, x:0}));
-    const REACH = [2.25,2.4,2.55,2.8,2.8];
+    const REACH = [2.55,2.6,2.55,2.8,2.8];
     const INKC=[31,30,27], EMBER=[74,30,17], WINE=[104,40,22];
     const rgb = c => 'rgb(' + c.map(Math.round).join(',') + ')';
     const mixc = (a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
@@ -1264,7 +1012,10 @@ void main(){
       return [e*c-f*b*d, f*c+e*b*d, -a*d,  -f*a, e*a, b,  e*d+f*b*c, f*d-e*b*c, a*c];
     }
 
-    let s = 0, sT = -1, t0 = 0;
+    const mul = (A,B)=>{ const o = []; for (let c=0;c<3;c++) for (let r=0;r<3;r++)
+      o.push(A[r]*B[c*3] + A[r+3]*B[c*3+1] + A[r+6]*B[c*3+2]); return o; };
+
+    let s = 0, t0 = 0;
     function paint(now){
       const T = now/1000, age = T - t0;
       const k = Math.min(Math.floor(s), 3), f = s - k;
@@ -1300,7 +1051,7 @@ void main(){
       sheet.style.background = paper + glow + ',' + rgb(g);
       const day = inn*(1-off);
       const past = window.scrollY - topY > travel + H - topBar.offsetHeight;
-      topBar.classList.toggle('night', !past && day < .55);
+      if (!past) topBar.classList.toggle('night', day < .55);
       rail.style.color = day > .55 ? '#1F1E1B' : '#FAF9F5';
       rail.style.opacity = ss(.35,.7,s); rail.style.pointerEvents = s>.5 ? '' : 'none';
       const near = Math.round(s);
@@ -1308,7 +1059,7 @@ void main(){
         b.style.setProperty('--f', clamp(s - i - .5, 0, 1));
         b.setAttribute('aria-current', near === i+1 ? 'true' : 'false');
       });
-      // --- object: hero->1 keeps the compass, 1->2 melts to scales, and so on
+      // --- object: hero->1 keeps the gyroscope, 1->2 melts to scales, and so on
       const pi = k===0 ? 0 : k-1, prog = programs[pi];
       if (!prog || !ready(pi)) return;
       const m = k===0 ? 0 : clamp((f-.24)/.52,0,1);
@@ -1330,9 +1081,12 @@ void main(){
       const oy = (tall ? mix(A.y,B.y,e)*H*.5/unit : mix(A.y,B.y,e)) + Math.sin(T*.9)*.008;
       gl.uniform2f(u.uOff,ox,oy);
       gl.uniform1f(u.uDist,d); gl.uniform1f(u.uT,m); gl.uniform1f(u.uTime,T%1000);
-      // needle: swings in like a real one, then settles toward the pointer
-      const settle = Math.exp(-age*.85)*Math.cos(age*4.2)*2.6;
-      gl.uniform1f(u.uNeedle, -.35 + settle + px*.7 + s*1.3 + Math.sin(T*1.7)*.025);
+      // rings hang inside each other like real gimbals: each turns in its parent's frame
+      const kick = Math.exp(-age*.9)*5, turn = T*.32 + s*2.1 - kick;
+      const g1 = matrix(0, turn + px*.8, 0);
+      const g2 = mul(matrix(turn*1.25 + .9 + py*.8, 0, 0), g1);
+      const g3 = mul(matrix(0, turn*1.6 + 1.9, 0), g2);
+      gl.uniformMatrix3fv(u.uG1,false,g1); gl.uniformMatrix3fv(u.uG2,false,g2); gl.uniformMatrix3fv(u.uG3,false,g3);
       gl.uniform1f(u.uTilt, .20*Math.sin((s-2)*5.2)*(.35+Math.abs(s-2)) + .03*Math.sin(T*1.1));
       gl.uniform1f(u.uGrip, ss(3.72,4.06,s));
       gl.uniform1f(u.uDay, day);
@@ -1364,14 +1118,13 @@ void main(){
     size();
     s = target(); t0 = performance.now()/1000;
     let seen = true;
-    new IntersectionObserver(es=>{ seen = es[es.length-1].isIntersecting; wake(seen && !document.hidden);
-      if (!seen) topBar.classList.remove('night'); }).observe(stage);
+    new IntersectionObserver(es=>{ seen = es[es.length-1].isIntersecting; wake(seen && !document.hidden); }).observe(stage);
     document.addEventListener('visibilitychange', ()=>wake(seen && !document.hidden));
     window.addEventListener('resize', size);
     window.addEventListener('load', size);
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(size); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', size); }
     canvas.addEventListener('webglcontextlost', e=>{ e.preventDefault(); lost = true; running = false;
-      stage.classList.remove('live'); topBar.classList.remove('night');
+      stage.classList.remove('live');
       [h1,thesis,cue,...rows,...scenes].forEach(el=>el.removeAttribute('style')); });
     railBtns.forEach(b=>b.addEventListener('click', ()=>stageGo(+b.dataset.go)));
     // keyboard users: bring a strength into view when its link takes focus
@@ -1380,35 +1133,13 @@ void main(){
     wake(true);
   })();
 
-  // ---------- ticker ----------
-  // SECURITY: duplicate via cloneNode instead of innerHTML self-concatenation
-  const track = document.getElementById('tickerTrack');
-  Array.from(track.children).forEach(node => track.appendChild(node.cloneNode(true)));
-
   // ---------- scroll reveal ----------
   const obs = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
       if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
     });
   },{threshold:0.12});
-  document.querySelectorAll('.reveal, .label, .factfile').forEach(el=>obs.observe(el));
-
-  // ---------- stat counters ----------
-  const statObs = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(!e.isIntersecting) return;
-      statObs.unobserve(e.target);
-      const target = parseInt(e.target.dataset.count, 10);
-      if (reduced || !target){ e.target.textContent = e.target.dataset.count || e.target.textContent; return; }
-      const dur = 1100, t0 = performance.now();
-      (function tick(now){
-        const p = Math.min((now - t0) / dur, 1);
-        e.target.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      })(t0);
-    });
-  },{threshold:0.5});
-  document.querySelectorAll('.stat .num[data-count]').forEach(el=>statObs.observe(el));
+  document.querySelectorAll('.reveal, .label').forEach(el=>obs.observe(el));
 
   // ---------- rotating word ----------
   if (!reduced){
@@ -1431,13 +1162,9 @@ void main(){
     const target = document.querySelector(id);
     if (!target) return false;
     if (id === '#strengths' && stage.classList.contains('live')){ stageGo(1); history.pushState(null,'',id); return true; }
+    if (target.tagName === 'DETAILS') target.open = true;
     target.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
     history.pushState(null,'',id);
-    const box = target.classList.contains('chapter') ? target : (target.closest('.chapter') || target);
-    box.classList.remove('flash');
-    void box.offsetWidth;
-    box.classList.add('flash');
-    setTimeout(()=>box.classList.remove('flash'), 1600);
     return true;
   }
   document.querySelectorAll('a[href^="#"]').forEach(a=>{
@@ -1488,7 +1215,19 @@ void main(){
     }
     navLinks.forEach(a => a.classList.toggle('active', current && a === current.a));
   }
+  // the bar and the back-to-top pill take on whatever ground is behind them
+  const deeps = Array.from(document.querySelectorAll('.stage,.deep,.sweep-in,footer'));
+  const over = y => { let hit = null; for (const d of deeps){ const b = d.getBoundingClientRect(), end = d.className === 'sweep-in' ? b.top + b.height*.45 : b.bottom; if (b.top <= y && end > y) hit = d; } return hit; };
+  const leaves = Array.from(document.querySelectorAll('.leaf'));
+  const onLeaf = y => leaves.some(l => { const b = l.getBoundingClientRect(); return b.top <= y && b.bottom > y; });
+  function ground(){
+    const y = topBar.offsetHeight / 2, d = onLeaf(y) ? null : over(y);
+    if (!(d === stage && stage.classList.contains('live'))) topBar.classList.toggle('night', !!d);
+    const yb = window.innerHeight - 40;
+    document.body.classList.toggle('on-deep', !onLeaf(yb) && !!over(yb));
+  }
   function onScroll(){
+    ground();
     const h = document.documentElement;
     const max = h.scrollHeight - h.clientHeight;
     bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
